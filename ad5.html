@@ -1,4 +1,83 @@
-{ sector: "1 - molino", id: 5050, motivo: "Limpieza de cajones de vacío" },
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Paradas - Máquina Adulto 4 | Hisan S.A.</title>
+  <link rel="stylesheet" href="estilo.css">
+
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NE770YDQLV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-NE770YDQLV');
+  </script>
+</head>
+<body>
+   <div class="container"> 
+<!-- Controles de Búsqueda -->
+    <div class="search-panel">
+      <div class="filter-group">
+        <label for="searchGeneral">Búsqueda General</label>
+        <input type="text" id="searchGeneral" placeholder="Buscar en todo...">
+      </div>
+
+      <div class="filter-group">
+        <label for="searchSector">Filtrar por Sector</label>
+        <select id="searchSector">
+          <option value="">-- Todos los sectores --</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="searchID">Filtrar por ID Parada</label>
+        <input type="text" id="searchID" placeholder="Ej: 4010">
+      </div>
+
+      <div class="filter-group">
+        <label for="searchMotivo">Filtrar por Motivo</label>
+        <input type="text" id="searchMotivo" placeholder="Ej: correa, celulosa...">
+      </div>
+
+      <button class="btn-reset" onclick="resetFilters()">Limpiar Filtros</button>
+    </div>
+
+    <!-- Barra de Estado -->
+    <div class="status-bar">
+      <span>Mostrando: <strong id="countDisplay">0</strong> registros</span>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-container">
+      <table>
+        <colgroup>
+          <col class="col-sector">
+          <col class="col-id">
+          <col class="col-motivo">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th style="text-align:center;">ID Parada</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Carga dinámica vía JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </div> <!-- ESTE CIERRE FALTABA -->
+
+
+  <script>
+    // JS: Base de Datos completa (Códigos 4000 al 4500)
+    const paradasData = [
+            { sector: "1 - molino", id: 5050, motivo: "Limpieza de cajones de vacío" },
       { sector: "1 - molino", id: 5051, motivo: "Se traba celulosa en entrador de molino" },
       { sector: "1 - molino", id: 5052, motivo: "Corrección de tamburo" },
       { sector: "1 - molino", id: 5053, motivo: "Rotura de sensor de elevador de celulosa" },
@@ -14,6 +93,7 @@
       { sector: "1 - molino", id: 5063, motivo: "Cambio de correa del molino" },
       { sector: "1 - molino", id: 5064, motivo: "Cambio de fieltro de molino de contracuchilla" },
       { sector: "1 - molino", id: 5065, motivo: "Se suelta clapeta del molino" },
+      { sector: "1 - molino", id: 5066, motivo: "" },
       { sector: "1 - molino", id: 5067, motivo: "Revisión de contracuchilla del molino" },
       { sector: "1 - molino", id: 5068, motivo: "Regulación de contracuchilla del molino" },
       { sector: "1 - molino", id: 5069, motivo: "Cambio de contracuchilla del molino" },
@@ -34,6 +114,7 @@
       { sector: "1 - molino", id: 5084, motivo: "Rotura de caja de transmisión de cardán" },
       { sector: "1 - molino", id: 5085, motivo: "Cambio de correa" },
       { sector: "1 - molino", id: 5086, motivo: "Ajuste de correa" },
+      { sector: "1 - molino", id: 5087, motivo: "" },
       { sector: "1 - molino", id: 5088, motivo: "Se traba manta en rodillo grabador, ajuste de correa" },
       { sector: "1 - molino", id: 5089, motivo: "Se traba manta en rodillo grabador, cambio de correa" },
       { sector: "1 - molino", id: 5090, motivo: "Falla equipo de gel" },
@@ -43,6 +124,9 @@
       { sector: "1 - molino", id: 5094, motivo: "Se queda sin gel la tolva" },
       { sector: "1 - molino", id: 5095, motivo: "Se sale correa del equipo de gel" },
       { sector: "1 - molino", id: 5096, motivo: "No funciona dosificación de gel" },
+      { sector: "1 - molino", id: 5097, motivo: "" },
+      { sector: "1 - molino", id: 5098, motivo: "" },
+      { sector: "1 - molino", id: 5099, motivo: "" },
       { sector: "2 - polietileno", id: 5100, motivo: "Se corta Polietileno" },
       { sector: "2 - polietileno", id: 5101, motivo: "Se corta Polietileno en rodillo enfriador" },
       { sector: "2 - polietileno", id: 5102, motivo: "Se dobla polietileno" },
@@ -50,6 +134,9 @@
       { sector: "2 - polietileno", id: 5104, motivo: "Falla arrimador de poli" },
       { sector: "2 - polietileno", id: 5105, motivo: "Poli fallado" },
       { sector: "2 - polietileno", id: 5106, motivo: "Cambio de bobina de poli" },
+      { sector: "2 - polietileno", id: 5107, motivo: "" },
+      { sector: "2 - polietileno", id: 5108, motivo: "" },
+      { sector: "2 - polietileno", id: 5109, motivo: "" },
       { sector: "2 - polietileno", id: 5110, motivo: "Cambio de banda N°5 - pegado de pañal" },
       { sector: "2 - polietileno", id: 5111, motivo: "Cambio de banda N°6 - anterior a 1er tracción" },
       { sector: "2 - polietileno", id: 5112, motivo: "Cambio de banda N°6 - posterior a 1er tracción" },
@@ -65,24 +152,41 @@
       { sector: "2 - polietileno", id: 5122, motivo: "Cambio de correa de debobinador" },
       { sector: "2 - polietileno", id: 5123, motivo: "Cambio de manguera de aire de empalmador de poli" },
       { sector: "2 - polietileno", id: 5124, motivo: "Extracción / colocación de debobinador de poli" },
+      { sector: "2 - polietileno", id: 5125, motivo: "" },
+      { sector: "2 - polietileno", id: 5126, motivo: "" },
+      { sector: "2 - polietileno", id: 5127, motivo: "" },
+      { sector: "2 - polietileno", id: 5128, motivo: "" },
+      { sector: "2 - polietileno", id: 5129, motivo: "" },
       { sector: "2 - polietileno", id: 5130, motivo: "Problema en aplicador de polietileno" },
       { sector: "2 - polietileno", id: 5131, motivo: "Purga de aplicador de polietileno" },
       { sector: "2 - polietileno", id: 5132, motivo: "Limpieza de aplicador de polietileno" },
       { sector: "2 - polietileno", id: 5133, motivo: "Limpieza de pistola de aplicador de polietileno" },
       { sector: "2 - polietileno", id: 5134, motivo: "No levanta temperatura el colero del poli" },
       { sector: "2 - polietileno", id: 5135, motivo: "Falla colero de poli" },
+      { sector: "2 - polietileno", id: 5136, motivo: "" },
       { sector: "2 - polietileno", id: 5137, motivo: "Pérdida de adhesivo en bomba de colero de polietileno" },
       { sector: "2 - polietileno", id: 5138, motivo: "Pérdida de adhesivo en manguera de aplicador de polietileno" },
       { sector: "2 - polietileno", id: 5139, motivo: "Pérdida en aplicador de adhesivo de polietileno" },
       { sector: "2 - polietileno", id: 5140, motivo: "Limpieza de filtros del colero" },
       { sector: "2 - polietileno", id: 5141, motivo: "Cambio de filtros de colero de poli" },
       { sector: "2 - polietileno", id: 5142, motivo: "Limpieza de frente del aplicador de poli" },
+      { sector: "2 - polietileno", id: 5143, motivo: "" },
+      { sector: "2 - polietileno", id: 5144, motivo: "" },
+      { sector: "2 - polietileno", id: 5145, motivo: "" },
+      { sector: "2 - polietileno", id: 5146, motivo: "" },
+      { sector: "2 - polietileno", id: 5147, motivo: "" },
+      { sector: "2 - polietileno", id: 5148, motivo: "" },
+      { sector: "2 - polietileno", id: 5149, motivo: "" },
       { sector: "3 - tnt", id: 5150, motivo: "Se corta TNT blanca" },
       { sector: "3 - tnt", id: 5151, motivo: "Se corta empalme de TNT blanca" },
       { sector: "3 - tnt", id: 5152, motivo: "Falla empalmador de TNT blanca" },
+      { sector: "3 - tnt", id: 5153, motivo: "" },
+      { sector: "3 - tnt", id: 5154, motivo: "" },
       { sector: "3 - tnt", id: 5155, motivo: "Cambio de rodillo pisador de TNT blanca L/O" },
       { sector: "3 - tnt", id: 5156, motivo: "Cambio de rodillo pisador de TNT blanca L/T" },
       { sector: "3 - tnt", id: 5157, motivo: "Trabajos en el compensador de TNT" },
+      { sector: "3 - tnt", id: 5158, motivo: "" },
+      { sector: "3 - tnt", id: 5159, motivo: "" },
       { sector: "3 - tnt", id: 5160, motivo: "Falla de colero de TNT blanca" },
       { sector: "3 - tnt", id: 5161, motivo: "Falla bomba de colero" },
       { sector: "3 - tnt", id: 5162, motivo: "Purga de aplicador de TNT blanca" },
@@ -94,13 +198,25 @@
       { sector: "3 - tnt", id: 5168, motivo: "Limpieza de pistolas de TNT blanca" },
       { sector: "3 - tnt", id: 5169, motivo: "Limpieza de platina de TNT blanca" },
       { sector: "3 - tnt", id: 5170, motivo: "Limpieza de rodillos pasantes de TNT blanca" },
+      { sector: "3 - tnt", id: 5171, motivo: "" },
+      { sector: "3 - tnt", id: 5172, motivo: "" },
+      { sector: "3 - tnt", id: 5173, motivo: "" },
+      { sector: "3 - tnt", id: 5174, motivo: "" },
       { sector: "3 - tnt", id: 5175, motivo: "Se corta TNT verde" },
+      { sector: "3 - tnt", id: 5176, motivo: "" },
+      { sector: "3 - tnt", id: 5177, motivo: "" },
       { sector: "3 - tnt", id: 5178, motivo: "Ajuste de correa de TNT verde" },
       { sector: "3 - tnt", id: 5179, motivo: "Cambio de correa de TNT verde" },
       { sector: "3 - tnt", id: 5180, motivo: "Problema con aplicador de TNT verde" },
       { sector: "3 - tnt", id: 5181, motivo: "Limpieza de rosetas de módulo de TNT verde" },
       { sector: "3 - tnt", id: 5182, motivo: "Limpieza de pistolas de TNT verde" },
       { sector: "3 - tnt", id: 5183, motivo: "Cambio de pistolas de TNT verde" },
+      { sector: "3 - tnt", id: 5184, motivo: "" },
+      { sector: "3 - tnt", id: 5185, motivo: "" },
+      { sector: "3 - tnt", id: 5186, motivo: "" },
+      { sector: "3 - tnt", id: 5187, motivo: "" },
+      { sector: "3 - tnt", id: 5188, motivo: "" },
+      { sector: "3 - tnt", id: 5189, motivo: "" },
       { sector: "3 - tnt", id: 5190, motivo: "Cambio de eje de mesa" },
       { sector: "3 - tnt", id: 5191, motivo: "Cambio de rodamiento" },
       { sector: "3 - tnt", id: 5192, motivo: "Rotura de caja de transmisión de cardan" },
@@ -108,14 +224,64 @@
       { sector: "3 - tnt", id: 5194, motivo: "Ajuste de correa" },
       { sector: "3 - tnt", id: 5195, motivo: "Cambio / ajuste de polea" },
       { sector: "3 - tnt", id: 5196, motivo: "Revisión de transmisión" },
+      { sector: "3 - tnt", id: 5197, motivo: "" },
+      { sector: "3 - tnt", id: 5198, motivo: "" },
+      { sector: "3 - tnt", id: 5199, motivo: "" },
       { sector: "4 - etiqueta", id: 5200, motivo: "Se corta etiqueta" },
       { sector: "4 - etiqueta", id: 5201, motivo: "Se traba pañal" },
       { sector: "4 - etiqueta", id: 5202, motivo: "Etiqueta pegada en pisador" },
       { sector: "4 - etiqueta", id: 5203, motivo: "Cambio lubricador de etiqueta" },
+      { sector: "4 - etiqueta", id: 5204, motivo: "" },
       { sector: "4 - etiqueta", id: 5205, motivo: "Problema con etiquetero L/O" },
+      { sector: "4 - etiqueta", id: 5206, motivo: "" },
+      { sector: "4 - etiqueta", id: 5207, motivo: "" },
+      { sector: "4 - etiqueta", id: 5208, motivo: "" },
+      { sector: "4 - etiqueta", id: 5209, motivo: "" },
+      { sector: "4 - etiqueta", id: 5210, motivo: "" },
+      { sector: "4 - etiqueta", id: 5211, motivo: "" },
+      { sector: "4 - etiqueta", id: 5212, motivo: "" },
+      { sector: "4 - etiqueta", id: 5213, motivo: "" },
+      { sector: "4 - etiqueta", id: 5214, motivo: "" },
+      { sector: "4 - etiqueta", id: 5215, motivo: "" },
+      { sector: "4 - etiqueta", id: 5216, motivo: "" },
+      { sector: "4 - etiqueta", id: 5217, motivo: "" },
+      { sector: "4 - etiqueta", id: 5218, motivo: "" },
+      { sector: "4 - etiqueta", id: 5219, motivo: "" },
+      { sector: "4 - etiqueta", id: 5220, motivo: "" },
+      { sector: "4 - etiqueta", id: 5221, motivo: "" },
+      { sector: "4 - etiqueta", id: 5222, motivo: "" },
+      { sector: "4 - etiqueta", id: 5223, motivo: "" },
+      { sector: "4 - etiqueta", id: 5224, motivo: "" },
+      { sector: "4 - etiqueta", id: 5225, motivo: "" },
+      { sector: "4 - etiqueta", id: 5226, motivo: "" },
+      { sector: "4 - etiqueta", id: 5227, motivo: "" },
+      { sector: "4 - etiqueta", id: 5228, motivo: "" },
+      { sector: "4 - etiqueta", id: 5229, motivo: "" },
+      { sector: "4 - etiqueta", id: 5230, motivo: "" },
+      { sector: "4 - etiqueta", id: 5231, motivo: "" },
+      { sector: "4 - etiqueta", id: 5232, motivo: "" },
+      { sector: "4 - etiqueta", id: 5233, motivo: "" },
+      { sector: "4 - etiqueta", id: 5234, motivo: "" },
+      { sector: "4 - etiqueta", id: 5235, motivo: "" },
+      { sector: "4 - etiqueta", id: 5236, motivo: "" },
+      { sector: "4 - etiqueta", id: 5237, motivo: "" },
+      { sector: "4 - etiqueta", id: 5238, motivo: "" },
+      { sector: "4 - etiqueta", id: 5239, motivo: "" },
+      { sector: "4 - etiqueta", id: 5240, motivo: "" },
+      { sector: "4 - etiqueta", id: 5241, motivo: "" },
+      { sector: "4 - etiqueta", id: 5242, motivo: "" },
+      { sector: "4 - etiqueta", id: 5243, motivo: "" },
+      { sector: "4 - etiqueta", id: 5244, motivo: "" },
+      { sector: "4 - etiqueta", id: 5245, motivo: "" },
+      { sector: "4 - etiqueta", id: 5246, motivo: "" },
+      { sector: "4 - etiqueta", id: 5247, motivo: "" },
+      { sector: "4 - etiqueta", id: 5248, motivo: "" },
+      { sector: "4 - etiqueta", id: 5249, motivo: "" },
       { sector: "5 - plegado", id: 5250, motivo: "Pañal pinchado" },
       { sector: "5 - plegado", id: 5251, motivo: "Regulación de plegado" },
       { sector: "5 - plegado", id: 5252, motivo: "Limpieza de chapas del plegado" },
+      { sector: "5 - plegado", id: 5253, motivo: "" },
+      { sector: "5 - plegado", id: 5254, motivo: "" },
       { sector: "5 - plegado", id: 5255, motivo: "Se traba linea en rodillo traccionador" },
       { sector: "5 - plegado", id: 5256, motivo: "Cambio de correa de rodillo traccionador" },
       { sector: "5 - plegado", id: 5257, motivo: "Cambio de rodillo traccionador" },
@@ -125,9 +291,20 @@
       { sector: "5 - plegado", id: 5261, motivo: "Cambio de banda N°11 - posterior inferior a última tracción" },
       { sector: "5 - plegado", id: 5262, motivo: "Cambio de banda N°12 - posterior superior al corte final" },
       { sector: "5 - plegado", id: 5263, motivo: "Cambio de banda N°13 - posterior inferior al corte final" },
+      { sector: "5 - plegado", id: 5264, motivo: "" },
+      { sector: "5 - plegado", id: 5265, motivo: "" },
+      { sector: "5 - plegado", id: 5266, motivo: "" },
+      { sector: "5 - plegado", id: 5267, motivo: "" },
+      { sector: "5 - plegado", id: 5268, motivo: "" },
+      { sector: "5 - plegado", id: 5269, motivo: "" },
+      { sector: "5 - plegado", id: 5270, motivo: "" },
       { sector: "5 - plegado", id: 5271, motivo: "Se barre correa de mesa de plegado" },
       { sector: "5 - plegado", id: 5272, motivo: "Rotura de tensor" },
       { sector: "5 - plegado", id: 5273, motivo: "Rotura de caja de transmisión de cardán" },
+      { sector: "5 - plegado", id: 5274, motivo: "" },
+      { sector: "5 - plegado", id: 5275, motivo: "" },
+      { sector: "5 - plegado", id: 5276, motivo: "" },
+      { sector: "5 - plegado", id: 5277, motivo: "" },
       { sector: "5 - plegado", id: 5278, motivo: "Variación de corte final" },
       { sector: "5 - plegado", id: 5279, motivo: "Regulación / afilado de cuchilla de corte final" },
       { sector: "5 - plegado", id: 5280, motivo: "Cambio de cuchilla de corte final" },
@@ -139,9 +316,27 @@
       { sector: "5 - plegado", id: 5286, motivo: "Ajuste de correa" },
       { sector: "5 - plegado", id: 5287, motivo: "Cambio / ajuste de polea" },
       { sector: "5 - plegado", id: 5288, motivo: "Revisión de transmisión" },
+      { sector: "5 - plegado", id: 5289, motivo: "" },
+      { sector: "5 - plegado", id: 5290, motivo: "" },
+      { sector: "5 - plegado", id: 5291, motivo: "" },
+      { sector: "5 - plegado", id: 5292, motivo: "" },
+      { sector: "5 - plegado", id: 5293, motivo: "" },
+      { sector: "5 - plegado", id: 5294, motivo: "" },
+      { sector: "5 - plegado", id: 5295, motivo: "" },
+      { sector: "5 - plegado", id: 5296, motivo: "" },
+      { sector: "5 - plegado", id: 5297, motivo: "" },
+      { sector: "5 - plegado", id: 5298, motivo: "" },
+      { sector: "5 - plegado", id: 5299, motivo: "" },
       { sector: "6 - trifolding", id: 5300, motivo: "Se traba pañal" },
       { sector: "6 - trifolding", id: 5301, motivo: "Puesta a punto de 1er módulo de espadines" },
       { sector: "6 - trifolding", id: 5302, motivo: "Puesta a punto de 2do módulo de espadines" },
+      { sector: "6 - trifolding", id: 5303, motivo: "" },
+      { sector: "6 - trifolding", id: 5304, motivo: "" },
+      { sector: "6 - trifolding", id: 5305, motivo: "" },
+      { sector: "6 - trifolding", id: 5306, motivo: "" },
+      { sector: "6 - trifolding", id: 5307, motivo: "" },
+      { sector: "6 - trifolding", id: 5308, motivo: "" },
+      { sector: "6 - trifolding", id: 5309, motivo: "" },
       { sector: "6 - trifolding", id: 5310, motivo: "Cambio de banda N°14 - telera superior de trifolding" },
       { sector: "6 - trifolding", id: 5311, motivo: "Cambio de banda N°15 - superior larga de trifolding" },
       { sector: "6 - trifolding", id: 5312, motivo: "Cambio de banda N°16 - inferior larga de trifolding" },
@@ -153,10 +348,25 @@
       { sector: "6 - trifolding", id: 5318, motivo: "Cambio de banda N°21 - superior salida de máquina" },
       { sector: "6 - trifolding", id: 5319, motivo: "Cambio de banda N°22 - inferior salida de máquina" },
       { sector: "6 - trifolding", id: 5320, motivo: "Cambio de banda N°24 - larga entrada al stacker" },
+      { sector: "6 - trifolding", id: 5321, motivo: "" },
+      { sector: "6 - trifolding", id: 5322, motivo: "" },
+      { sector: "6 - trifolding", id: 5323, motivo: "" },
+      { sector: "6 - trifolding", id: 5324, motivo: "" },
+      { sector: "6 - trifolding", id: 5325, motivo: "" },
+      { sector: "6 - trifolding", id: 5326, motivo: "" },
+      { sector: "6 - trifolding", id: 5327, motivo: "" },
+      { sector: "6 - trifolding", id: 5328, motivo: "" },
+      { sector: "6 - trifolding", id: 5329, motivo: "" },
       { sector: "6 - trifolding", id: 5330, motivo: "Ajuste de correa de espadines" },
       { sector: "6 - trifolding", id: 5331, motivo: "Se sale correa del trifolding" },
       { sector: "6 - trifolding", id: 5332, motivo: "Tensado de correas del trifolding" },
       { sector: "6 - trifolding", id: 5333, motivo: "Se corta correa de mando trifolding" },
+      { sector: "6 - trifolding", id: 5334, motivo: "" },
+      { sector: "6 - trifolding", id: 5335, motivo: "" },
+      { sector: "6 - trifolding", id: 5336, motivo: "" },
+      { sector: "6 - trifolding", id: 5337, motivo: "" },
+      { sector: "6 - trifolding", id: 5338, motivo: "" },
+      { sector: "6 - trifolding", id: 5339, motivo: "" },
       { sector: "6 - trifolding", id: 5340, motivo: "Cambio de eje de mesa" },
       { sector: "6 - trifolding", id: 5341, motivo: "Cambio de rodamiento" },
       { sector: "6 - trifolding", id: 5342, motivo: "Rotura de caja de transmisión de cardán" },
@@ -164,6 +374,9 @@
       { sector: "6 - trifolding", id: 5344, motivo: "Ajuste de correa" },
       { sector: "6 - trifolding", id: 5345, motivo: "Cambio / ajuste de polea" },
       { sector: "6 - trifolding", id: 5346, motivo: "Revisión de transmisión" },
+      { sector: "6 - trifolding", id: 5347, motivo: "" },
+      { sector: "6 - trifolding", id: 5348, motivo: "" },
+      { sector: "6 - trifolding", id: 5349, motivo: "" },
       { sector: "7 - stacker", id: 5350, motivo: "Se traba pañal en entrada de stacker" },
       { sector: "7 - stacker", id: 5351, motivo: "Puesta a punto de stacker" },
       { sector: "7 - stacker", id: 5352, motivo: "Cambio a una boquilla" },
@@ -191,7 +404,19 @@
       { sector: "7 - stacker", id: 5374, motivo: "Regulación de peines del compactador" },
       { sector: "7 - stacker", id: 5375, motivo: "Cambio de laterales del compactador" },
       { sector: "7 - stacker", id: 5376, motivo: "Cambio de fieltros de empujadores" },
+      { sector: "7 - stacker", id: 5377, motivo: "" },
+      { sector: "7 - stacker", id: 5378, motivo: "" },
+      { sector: "7 - stacker", id: 5379, motivo: "" },
       { sector: "7 - stacker", id: 5380, motivo: "Cambio de teflón de boquilla de stacker" },
+      { sector: "7 - stacker", id: 5381, motivo: "" },
+      { sector: "7 - stacker", id: 5382, motivo: "" },
+      { sector: "7 - stacker", id: 5383, motivo: "" },
+      { sector: "7 - stacker", id: 5384, motivo: "" },
+      { sector: "7 - stacker", id: 5385, motivo: "" },
+      { sector: "7 - stacker", id: 5386, motivo: "" },
+      { sector: "7 - stacker", id: 5387, motivo: "" },
+      { sector: "7 - stacker", id: 5388, motivo: "" },
+      { sector: "7 - stacker", id: 5389, motivo: "" },
       { sector: "7 - stacker", id: 5390, motivo: "Cambio de eje de mesa" },
       { sector: "7 - stacker", id: 5391, motivo: "Cambio de rodamiento" },
       { sector: "7 - stacker", id: 5392, motivo: "Rotura de caja de transmisión" },
@@ -199,6 +424,9 @@
       { sector: "7 - stacker", id: 5394, motivo: "Ajuste de correa" },
       { sector: "7 - stacker", id: 5395, motivo: "Cambio / ajuste de polea" },
       { sector: "7 - stacker", id: 5396, motivo: "Revisión de transmisión" },
+      { sector: "7 - stacker", id: 5397, motivo: "" },
+      { sector: "7 - stacker", id: 5398, motivo: "" },
+      { sector: "7 - stacker", id: 5399, motivo: "" },
       { sector: "8 - selladora", id: 5400, motivo: "Se apaga selladora" },
       { sector: "8 - selladora", id: 5401, motivo: "Problema con selladora" },
       { sector: "8 - selladora", id: 5402, motivo: "Puesta a punto de selladora / regulación de selladora" },
@@ -207,16 +435,23 @@
       { sector: "8 - selladora", id: 5405, motivo: "Se traba brazo empujador en unidad de sellado" },
       { sector: "8 - selladora", id: 5406, motivo: "Se va de punto brazo empujador" },
       { sector: "8 - selladora", id: 5407, motivo: "Sale paquete abierto" },
+      { sector: "8 - selladora", id: 5408, motivo: "" },
+      { sector: "8 - selladora", id: 5409, motivo: "" },
       { sector: "8 - selladora", id: 5410, motivo: "Problema con las bolsas" },
       { sector: "8 - selladora", id: 5411, motivo: "Faltan bolsas en banda transportadora" },
       { sector: "8 - selladora", id: 5412, motivo: "No se abre bolsa" },
       { sector: "8 - selladora", id: 5413, motivo: "Se sale perno de banda transportadora" },
       { sector: "8 - selladora", id: 5414, motivo: "Cambio de chapa aprieta bolsas" },
       { sector: "8 - selladora", id: 5415, motivo: "Cambio de tope aprieta bolsas lateral" },
+      { sector: "8 - selladora", id: 5416, motivo: "" },
+      { sector: "8 - selladora", id: 5417, motivo: "" },
+      { sector: "8 - selladora", id: 5418, motivo: "" },
+      { sector: "8 - selladora", id: 5419, motivo: "" },
       { sector: "8 - selladora", id: 5420, motivo: "Cambio de teflón de selladora" },
       { sector: "8 - selladora", id: 5421, motivo: "Se quema resistencia de selladora" },
       { sector: "8 - selladora", id: 5422, motivo: "Cambio de mordaza de selladora" },
       { sector: "8 - selladora", id: 5423, motivo: "Cambio de cuchilla de selladora" },
+      { sector: "8 - selladora", id: 5424, motivo: "" },
       { sector: "8 - selladora", id: 5425, motivo: "Falla sensor de selladora" },
       { sector: "8 - selladora", id: 5426, motivo: "Cambio de chapa anterior a unidad de sellado" },
       { sector: "8 - selladora", id: 5427, motivo: "Se traba flecha de cierre de bolsa" },
@@ -224,10 +459,14 @@
       { sector: "8 - selladora", id: 5429, motivo: "Cambio de bomba de aspiración" },
       { sector: "8 - selladora", id: 5430, motivo: "Cambio de mangueras de aspiración" },
       { sector: "8 - selladora", id: 5431, motivo: "Limpieza de succionadores de bolsa" },
+      { sector: "8 - selladora", id: 5432, motivo: "" },
+      { sector: "8 - selladora", id: 5433, motivo: "" },
+      { sector: "8 - selladora", id: 5434, motivo: "" },
       { sector: "8 - selladora", id: 5435, motivo: "Falla inkjet" },
       { sector: "8 - selladora", id: 5436, motivo: "Problema de impresión" },
       { sector: "8 - selladora", id: 5437, motivo: "Cambio de cartucho de inkjet" },
       { sector: "8 - selladora", id: 5438, motivo: "No cambia fecha la inkjet" },
+      { sector: "8 - selladora", id: 5439, motivo: "" },
       { sector: "8 - selladora", id: 5440, motivo: "Cambio de eje de mesa" },
       { sector: "8 - selladora", id: 5441, motivo: "Cambio de rodamiento" },
       { sector: "8 - selladora", id: 5442, motivo: "Rotura de caja de trasmisión" },
@@ -235,3 +474,86 @@
       { sector: "8 - selladora", id: 5444, motivo: "Ajuste de correa" },
       { sector: "8 - selladora", id: 5445, motivo: "Cambio / ajuste de polea" },
       { sector: "8 - selladora", id: 5446, motivo: "Revisión de transmisión" },
+      { sector: "8 - selladora", id: 5447, motivo: "" },
+      { sector: "8 - selladora", id: 5448, motivo: "" },
+      { sector: "8 - selladora", id: 5449, motivo: "" },
+    ];
+
+    // Cargar Sectores Únicos en el <select>
+    const selectSector = document.getElementById('searchSector');
+    const sectoresUnicos = [...new Set(paradasData.map(item => item.sector))];
+    sectoresUnicos.forEach(sec => {
+      const option = document.createElement('option');
+      option.value = sec;
+      option.textContent = sec;
+      selectSector.appendChild(option);
+    });
+
+    // Renderizar Tabla
+    const tableBody = document.getElementById('tableBody');
+    const countDisplay = document.getElementById('countDisplay');
+
+    function renderTable(data) {
+      tableBody.innerHTML = '';
+      countDisplay.textContent = data.length;
+
+      if (data.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="3" class="no-results">No se encontraron resultados para la búsqueda.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.sector}</td>
+          <td style="text-align: center;"><span class="badge-id">${item.id}</span></td>
+          <td>${item.motivo || '<i style="color:#aaa;">(En blanco)</i>'}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Filtrar Datos en tiempo real
+    function filterData() {
+      const genVal = document.getElementById('searchGeneral').value.toLowerCase().trim();
+      const secVal = document.getElementById('searchSector').value;
+      const idVal = document.getElementById('searchID').value.trim();
+      const motVal = document.getElementById('searchMotivo').value.toLowerCase().trim();
+
+      const filtered = paradasData.filter(item => {
+        const matchGen = genVal === '' || 
+          item.sector.toLowerCase().includes(genVal) || 
+          item.id.toString().includes(genVal) || 
+          item.motivo.toLowerCase().includes(genVal);
+
+        const matchSec = secVal === '' || item.sector === secVal;
+        const matchID = idVal === '' || item.id.toString().includes(idVal);
+        const matchMot = motVal === '' || item.motivo.toLowerCase().includes(motVal);
+
+        return matchGen && matchSec && matchID && matchMot;
+      });
+
+      renderTable(filtered);
+    }
+
+    // Resetear Filtros
+    function resetFilters() {
+      document.getElementById('searchGeneral').value = '';
+      document.getElementById('searchSector').value = '';
+      document.getElementById('searchID').value = '';
+      document.getElementById('searchMotivo').value = '';
+      renderTable(paradasData);
+    }
+
+    // Event Listeners
+    document.getElementById('searchGeneral').addEventListener('input', filterData);
+    document.getElementById('searchSector').addEventListener('change', filterData);
+    document.getElementById('searchID').addEventListener('input', filterData);
+    document.getElementById('searchMotivo').addEventListener('input', filterData);
+
+    // Carga Inicial
+    renderTable(paradasData);
+  </script>
+</body>
+</html>
+
