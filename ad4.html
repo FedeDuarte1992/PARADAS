@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Paradas - Máquina Adulto 4 | Hisan S.A.</title>
+  <link rel="stylesheet" href="estilo.css">
+
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NE770YDQLV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-NE770YDQLV');
+  </script>
+</head>
+<body>
+   <div class="container"> 
+<!-- Controles de Búsqueda -->
+    <div class="search-panel">
+      <div class="filter-group">
+        <label for="searchGeneral">Búsqueda General</label>
+        <input type="text" id="searchGeneral" placeholder="Buscar en todo...">
+      </div>
+
+      <div class="filter-group">
+        <label for="searchSector">Filtrar por Sector</label>
+        <select id="searchSector">
+          <option value="">-- Todos los sectores --</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="searchID">Filtrar por ID Parada</label>
+        <input type="text" id="searchID" placeholder="Ej: 4010">
+      </div>
+
+      <div class="filter-group">
+        <label for="searchMotivo">Filtrar por Motivo</label>
+        <input type="text" id="searchMotivo" placeholder="Ej: correa, celulosa...">
+      </div>
+
+      <button class="btn-reset" onclick="resetFilters()">Limpiar Filtros</button>
+    </div>
+
+    <!-- Barra de Estado -->
+    <div class="status-bar">
+      <span>Mostrando: <strong id="countDisplay">0</strong> registros</span>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-container">
+      <table>
+        <colgroup>
+          <col class="col-sector">
+          <col class="col-id">
+          <col class="col-motivo">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th style="text-align:center;">ID Parada</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Carga dinámica vía JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </div> <!-- ESTE CIERRE FALTABA -->
+
+
+  <script>
+    // JS: Base de Datos completa (Códigos 4000 al 4500)
+    const paradasData = [
+      { sector: "0 - General", id: 4000, motivo: "Cambio de medida AD4" },
+      { sector: "0 - General", id: 4001, motivo: "Cambio de producto AD4" },
+      { sector: "0 - General", id: 4002, motivo: "" },
+      { sector: "0 - General", id: 4003, motivo: "Arranque de máquina" },
+      { sector: "0 - General", id: 4004, motivo: "Cierre de planta" },
+      { sector: "0 - General", id: 4005, motivo: "Corte de luz" },
+      { sector: "0 - General", id: 4006, motivo: "Falla del compresor" },
+      { sector: "0 - General", id: 4007, motivo: "" },
+      { sector: "0 - General", id: 4008, motivo: "" },
+      { sector: "0 - General", id: 4009, motivo: "" },
+      { sector: "0 - General", id: 4010, motivo: "Se espera repuesto de PL3" },
+      { sector: "0 - General", id: 4011, motivo: "Falla eléctrica" },
+      { sector: "0 - General", id: 4012, motivo: "Falla variador principal" },
+      { sector: "0 - General", id: 4013, motivo: "Se para máquina sola" },
+      { sector: "0 - General", id: 4014, motivo: "Accionamiento de parada de emergencia" },
+      { sector: "0 - General", id: 4015, motivo: "Falla servo motor N°8" },
+      { sector: "0 - General", id: 4016, motivo: "Falla PLC" },
+      { sector: "0 - General", id: 4017, motivo: "Cambio de PLC" },
+      { sector: "0 - General", id: 4018, motivo: "" },
+      { sector: "0 - General", id: 4019, motivo: "" },
+      { sector: "0 - General", id: 4020, motivo: "Falta de personal" },
+      { sector: "0 - General", id: 4021, motivo: "Descanso del personal" },
+      { sector: "0 - General", id: 4022, motivo: "Reproceso de paquetes acumulados" },
+      { sector: "0 - General", id: 4023, motivo: "Se toma turno con máquina parada" },
+      { sector: "0 - General", id: 4024, motivo: "Falta materia prima" },
+      { sector: "0 - General", id: 4025, motivo: "" },
+      { sector: "0 - General", id: 4026, motivo: "" },
+      { sector: "0 - General", id: 4027, motivo: "" },
+      { sector: "0 - General", id: 4028, motivo: "" },
+      { sector: "0 - General", id: 4029, motivo: "" },
+      { sector: "0 - General", id: 4030, motivo: "Falla aspirador principal" },
+      { sector: "0 - General", id: 4031, motivo: "Se apaga Osprey" },
+      { sector: "0 - General", id: 4032, motivo: "Tensado de cadena del Rommel" },
+      { sector: "0 - General", id: 4033, motivo: "Se corta cadena de Rommel" },
+      { sector: "0 - General", id: 4034, motivo: "Falla filtro rotativo" },
+      { sector: "0 - General", id: 4035, motivo: "Cambio de tela de filtro rotativo" },
+      { sector: "0 - General", id: 4036, motivo: "Cambio de mangueras de aspiración" },
+      { sector: "0 - General", id: 4037, motivo: "" },
+      { sector: "0 - General", id: 4038, motivo: "" },
+      { sector: "0 - General", id: 4039, motivo: "" },
+      { sector: "0 - General", id: 4040, motivo: "" },
+      { sector: "0 - General", id: 4041, motivo: "" },
+      { sector: "0 - General", id: 4042, motivo: "" },
+      { sector: "0 - General", id: 4043, motivo: "" },
+      { sector: "0 - General", id: 4044, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4045, motivo: "Scarfing de tamburo grande roto" },
+      { sector: "1 - Tamburo / Gel", id: 4046, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4047, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4048, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4049, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4050, motivo: "Limpieza de sector tamburo" },
+      { sector: "1 - Tamburo / Gel", id: 4051, motivo: "Se traba celulosa en entrador de molino" },
+      { sector: "1 - Tamburo / Gel", id: 4052, motivo: "Corrección de tamburo" },
+      { sector: "1 - Tamburo / Gel", id: 4053, motivo: "Rotura de sensor de elevador de celulosa" },
+      { sector: "1 - Tamburo / Gel", id: 4054, motivo: "No funciona elevador de celulosa" },
+      { sector: "1 - Tamburo / Gel", id: 4055, motivo: "Se corta cadena de elevador de celulosa" },
+      { sector: "1 - Tamburo / Gel", id: 4056, motivo: "Se traba entrador de celulosa" },
+      { sector: "1 - Tamburo / Gel", id: 4057, motivo: "Cambio de rodamientos de rodillo entrador de celulosa" },
+      { sector: "1 - Tamburo / Gel", id: 4058, motivo: "Se traba manta" },
+      { sector: "1 - Tamburo / Gel", id: 4059, motivo: "Se dobla manta" },
+      { sector: "1 - Tamburo / Gel", id: 4060, motivo: "Malformación de manta" },
+      { sector: "1 - Tamburo / Gel", id: 4061, motivo: "Gel fuera de la manta" },
+      { sector: "1 - Tamburo / Gel", id: 4062, motivo: "Cambio de correa 912 de tamburo" },
+      { sector: "1 - Tamburo / Gel", id: 4063, motivo: "Cambio de correa del molino" },
+      { sector: "1 - Tamburo / Gel", id: 4064, motivo: "Cambio de fieltro de molino de contracuchilla" },
+      { sector: "1 - Tamburo / Gel", id: 4065, motivo: "Se suelta clapeta del molino" },
+      { sector: "1 - Tamburo / Gel", id: 4066, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4067, motivo: "Revisión de contracuchilla del molino de manta grande / chica" },
+      { sector: "1 - Tamburo / Gel", id: 4068, motivo: "Regulación de contracuchilla del molino de manta grande / chica" },
+      { sector: "1 - Tamburo / Gel", id: 4069, motivo: "Cambio de contracuchilla del molino de manta grande / chica" },
+      { sector: "1 - Tamburo / Gel", id: 4070, motivo: "Reemplazo de rotor de molino de manta grande / chica" },
+      { sector: "1 - Tamburo / Gel", id: 4071, motivo: "Reemplazo de rodamientos del rotor del molino de manta grande / chica" },
+      { sector: "1 - Tamburo / Gel", id: 4072, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4073, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4074, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4075, motivo: "Cambio de telera N°1 - robador manta grande" },
+      { sector: "1 - Tamburo / Gel", id: 4076, motivo: "Cambio de banda N°2 - tamburos" },
+      { sector: "1 - Tamburo / Gel", id: 4077, motivo: "Cambio de telera N°3 - robador manta chica" },
+      { sector: "1 - Tamburo / Gel", id: 4078, motivo: "Cambio de banda N°4 - anterior al grabador" },
+      { sector: "1 - Tamburo / Gel", id: 4079, motivo: "Cambio de banda N°5 - superior posterior al grabador" },
+      { sector: "1 - Tamburo / Gel", id: 4080, motivo: "Cambio de banda N°6 - inferior posterior al grabador" },
+      { sector: "1 - Tamburo / Gel", id: 4081, motivo: "Cambio de telera N°7 - transferencia" },
+      { sector: "1 - Tamburo / Gel", id: 4082, motivo: "Cambio de eje de mesa" },
+      { sector: "1 - Tamburo / Gel", id: 4083, motivo: "Cambio de rodamiento" },
+      { sector: "1 - Tamburo / Gel", id: 4084, motivo: "Rotura de caja de transmisión de cardán" },
+      { sector: "1 - Tamburo / Gel", id: 4085, motivo: "Cambio de correa" },
+      { sector: "1 - Tamburo / Gel", id: 4086, motivo: "Ajuste de correa" },
+      { sector: "1 - Tamburo / Gel", id: 4087, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4088, motivo: "Se traba manta en rodillo grabador, ajuste de correa" },
+      { sector: "1 - Tamburo / Gel", id: 4089, motivo: "Se traba manta en rodillo grabador, cambio de correa" },
+      { sector: "1 - Tamburo / Gel", id: 4090, motivo: "Falla equipo de gel" },
+      { sector: "1 - Tamburo / Gel", id: 4091, motivo: "Se tapa filtro de equipo de gel" },
+      { sector: "1 - Tamburo / Gel", id: 4092, motivo: "Cambio de filtro de quipo de gel" },
+      { sector: "1 - Tamburo / Gel", id: 4093, motivo: "Limpieza de conducto de gel" },
+      { sector: "1 - Tamburo / Gel", id: 4094, motivo: "Se queda sin gel la tolva" },
+      { sector: "1 - Tamburo / Gel", id: 4095, motivo: "Se sale correa del equipo de gel" },
+      { sector: "1 - Tamburo / Gel", id: 4096, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4097, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4098, motivo: "" },
+      { sector: "1 - Tamburo / Gel", id: 4099, motivo: "" },
+      { sector: "2 - polietileno", id: 4100, motivo: "Se corta Polietileno" },
+      { sector: "2 - polietileno", id: 4101, motivo: "Se corta Polietileno en rodillo enfriador" },
+      { sector: "2 - polietileno", id: 4102, motivo: "Se dobla polietileno en empalme" },
+      { sector: "2 - polietileno", id: 4103, motivo: "Falla arrimador de poli" },
+      { sector: "2 - polietileno", id: 4104, motivo: "" },
+      { sector: "2 - polietileno", id: 4105, motivo: "" },
+      { sector: "2 - polietileno", id: 4106, motivo: "" },
+      { sector: "2 - polietileno", id: 4107, motivo: "" },
+      { sector: "2 - polietileno", id: 4108, motivo: "" },
+      { sector: "2 - polietileno", id: 4109, motivo: "" },
+      { sector: "2 - polietileno", id: 4110, motivo: "Cambio de banda N°8 - pegado de pañal" },
+      { sector: "2 - polietileno", id: 4111, motivo: "Regulación mesa N°8" },
+      { sector: "2 - polietileno", id: 4112, motivo: "Cambio de banda N°13 - pegado de pañal" },
+      { sector: "2 - polietileno", id: 4113, motivo: "Rotura de caja de transmisión de cardán" },
+      { sector: "2 - polietileno", id: 4114, motivo: "" },
+      { sector: "2 - polietileno", id: 4115, motivo: "Pinchadura en debobinador de poli derecho" },
+      { sector: "2 - polietileno", id: 4116, motivo: "Pinchadura en debobinador de poli izquierdo" },
+      { sector: "2 - polietileno", id: 4117, motivo: "Cambio de correa de debobinador" },
+      { sector: "2 - polietileno", id: 4118, motivo: "Cambio de manguera de aire de empalmador de poli" },
+      { sector: "2 - polietileno", id: 4119, motivo: "" },
+      { sector: "2 - polietileno", id: 4120, motivo: "Cambio de correa de rodillo enfriador" },
+      { sector: "2 - polietileno", id: 4121, motivo: "" },
+      { sector: "2 - polietileno", id: 4122, motivo: "" },
+      { sector: "2 - polietileno", id: 4123, motivo: "" },
+      { sector: "2 - polietileno", id: 4124, motivo: "" },
+      { sector: "2 - polietileno", id: 4125, motivo: "" },
+      { sector: "2 - polietileno", id: 4126, motivo: "" },
+      { sector: "2 - polietileno", id: 4127, motivo: "" },
+      { sector: "2 - polietileno", id: 4128, motivo: "" },
+      { sector: "2 - polietileno", id: 4129, motivo: "" },
+      { sector: "2 - polietileno", id: 4130, motivo: "Problema en aplicador de polietileno" },
+      { sector: "2 - polietileno", id: 4131, motivo: "Purga de aplicador de polietileno" },
+      { sector: "2 - polietileno", id: 4132, motivo: "Limpieza de aplicador de polietileno" },
+      { sector: "2 - polietileno", id: 4133, motivo: "Limpieza de pistola de aplicador de polietileno" },
+      { sector: "2 - polietileno", id: 4134, motivo: "No levanta temperatura el colero del polietileno" },
+      { sector: "2 - polietileno", id: 4135, motivo: "Falla colero de polietileno" },
+      { sector: "2 - polietileno", id: 4136, motivo: "Pérdida de adhesivo en bomba de colero de polietileno" },
+      { sector: "2 - polietileno", id: 4137, motivo: "Pérdida de adhesivo en manguera de aplicador de polietileno" },
+      { sector: "2 - polietileno", id: 4138, motivo: "Pérdida en aplicador de adhesivo de polietileno" },
+      { sector: "2 - polietileno", id: 4139, motivo: "" },
+      { sector: "2 - polietileno", id: 4140, motivo: "" },
+      { sector: "2 - polietileno", id: 4141, motivo: "" },
+      { sector: "2 - polietileno", id: 4142, motivo: "" },
+      { sector: "2 - polietileno", id: 4143, motivo: "" },
+      { sector: "2 - polietileno", id: 4144, motivo: "" },
+      { sector: "2 - polietileno", id: 4145, motivo: "" },
+      { sector: "2 - polietileno", id: 4146, motivo: "" },
+      { sector: "2 - polietileno", id: 4147, motivo: "" },
+      { sector: "2 - polietileno", id: 4148, motivo: "" },
+      { sector: "2 - polietileno", id: 4149, motivo: "" },
+      { sector: "3 - TNT", id: 4150, motivo: "Se corta TNT blanca" },
+      { sector: "3 - TNT", id: 4151, motivo: "Se corta empalme de TNT blanca" },
+      { sector: "3 - TNT", id: 4152, motivo: "" },
+      { sector: "3 - TNT", id: 4153, motivo: "" },
+      { sector: "3 - TNT", id: 4154, motivo: "" },
+      { sector: "3 - TNT", id: 4155, motivo: "Cambio de rodillo pisador de TNT blanca L/O" },
+      { sector: "3 - TNT", id: 4156, motivo: "Cambio de rodillo pisador de TNT blanca L/T" },
+      { sector: "3 - TNT", id: 4157, motivo: "" },
+      { sector: "3 - TNT", id: 4158, motivo: "" },
+      { sector: "3 - TNT", id: 4159, motivo: "" },
+      { sector: "3 - TNT", id: 4160, motivo: "Falla de colero de TNT blanca" },
+      { sector: "3 - TNT", id: 4161, motivo: "Falla bomba de colero de TNT blanca" },
+      { sector: "3 - TNT", id: 4162, motivo: "Purga de aplicador de adhesivo de TNT blanca" },
+      { sector: "3 - TNT", id: 4163, motivo: "Se corta aplicación de TNT blanca" },
+      { sector: "3 - TNT", id: 4164, motivo: "Cambio de filtros de colero de TNT blanca" },
+      { sector: "3 - TNT", id: 4165, motivo: "Pérdida de adhesivo en bomba de colero de TNT blanca" },
+      { sector: "3 - TNT", id: 4166, motivo: "Pérdida de adhesivo en manguera de aplicador de TNT blanca" },
+      { sector: "3 - TNT", id: 4167, motivo: "Pérdida en aplicador de adhesivo de TNT blanca" },
+      { sector: "3 - TNT", id: 4168, motivo: "Limpieza de pistolas de TNT blanca" },
+      { sector: "3 - TNT", id: 4169, motivo: "Limpieza de platina de TNT blanca" },
+      { sector: "3 - TNT", id: 4170, motivo: "Limpieza de rodillos pasantes de TNT blanca" },
+      { sector: "3 - TNT", id: 4171, motivo: "Se corta TNT verde" },
+      { sector: "3 - TNT", id: 4172, motivo: "Cambio de cuchilla de TNT verde" },
+      { sector: "3 - TNT", id: 4173, motivo: "Se va de punto cuchilla de TNT verde" },
+      { sector: "3 - TNT", id: 4174, motivo: "Se da vuelta cuchilla de TNT verde" },
+      { sector: "3 - TNT", id: 4175, motivo: "Limpieza de agujeros de aspiración de cilindro de TNT verde" },
+      { sector: "3 - TNT", id: 4176, motivo: "Limpieza de mangueras de aspiración de modulo TNT verde" },
+      { sector: "3 - TNT", id: 4177, motivo: "" },
+      { sector: "3 - TNT", id: 4178, motivo: "" },
+      { sector: "3 - TNT", id: 4179, motivo: "" },
+      { sector: "3 - TNT", id: 4180, motivo: "Cambio de banda N°11 - TNT verde" },
+      { sector: "3 - TNT", id: 4181, motivo: "Cambio de banda N*12 - aplicación adhesivo TNT Blanca" },
+      { sector: "3 - TNT", id: 4182, motivo: "Ajuste de correa de TNT verde" },
+      { sector: "3 - TNT", id: 4183, motivo: "Cambio de correa de TNT verde" },
+      { sector: "3 - TNT", id: 4184, motivo: "Problema con aplicador de TNT verde" },
+      { sector: "3 - TNT", id: 4185, motivo: "Limpieza de rosetas de módulo de TNT verde" },
+      { sector: "3 - TNT", id: 4186, motivo: "Limpieza de pistolas de TNT verde" },
+      { sector: "3 - TNT", id: 4187, motivo: "Cambio de pistolas de TNT verde" },
+      { sector: "3 - TNT", id: 4188, motivo: "Cambio de rodamiento" },
+      { sector: "3 - TNT", id: 4189, motivo: "" },
+      { sector: "3 - TNT", id: 4190, motivo: "Cardán del módulo de TNT verde con juego" },
+      { sector: "3 - TNT", id: 4191, motivo: "" },
+      { sector: "3 - TNT", id: 4192, motivo: "" },
+      { sector: "3 - TNT", id: 4193, motivo: "" },
+      { sector: "3 - TNT", id: 4194, motivo: "" },
+      { sector: "3 - TNT", id: 4195, motivo: "" },
+      { sector: "3 - TNT", id: 4196, motivo: "" },
+      { sector: "3 - TNT", id: 4197, motivo: "" },
+      { sector: "3 - TNT", id: 4198, motivo: "" },
+      { sector: "3 - TNT", id: 4199, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4200, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4201, motivo: "Se traba pañal" },
+      { sector: "4 - Etiquetas", id: 4202, motivo: "Etiqueta pegada en pisador" },
+      { sector: "4 - Etiquetas", id: 4203, motivo: "Cambio lubricador de etiqueta" },
+      { sector: "4 - Etiquetas", id: 4204, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4205, motivo: "Problema con etiquetero N*1 L/O" },
+      { sector: "4 - Etiquetas", id: 4206, motivo: "Problema con etiquetero N*1 L/T" },
+      { sector: "4 - Etiquetas", id: 4207, motivo: "Problema con etiquetero N*2 L/O" },
+      { sector: "4 - Etiquetas", id: 4208, motivo: "Problema con etiquetero N*2 L/T" },
+      { sector: "4 - Etiquetas", id: 4209, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4210, motivo: "Cambio de cuchilla de etiquetero N*1 L/O" },
+      { sector: "4 - Etiquetas", id: 4211, motivo: "Cambio de cuchilla de etiquetero N*1 L/T" },
+      { sector: "4 - Etiquetas", id: 4212, motivo: "Cambio de cuchilla de etiquetero N*2 L/O" },
+      { sector: "4 - Etiquetas", id: 4213, motivo: "Cambio de cuchilla de etiquetero N*2 L/T" },
+      { sector: "4 - Etiquetas", id: 4214, motivo: "Se da vuelta cuchilla de etiquetero N*1 L/O" },
+      { sector: "4 - Etiquetas", id: 4215, motivo: "Se da vuelta cuchilla de etiquetero N*1 L/T" },
+      { sector: "4 - Etiquetas", id: 4216, motivo: "Se da vuelta cuchilla de etiquetero N*2 L/O" },
+      { sector: "4 - Etiquetas", id: 4217, motivo: "Se da vuelta cuchilla de etiquetero N*2 L/T" },
+      { sector: "4 - Etiquetas", id: 4218, motivo: "Cambio de tela de esmeril de rodillo traccionador de etiquetero N*1 L/O" },
+      { sector: "4 - Etiquetas", id: 4219, motivo: "Cambio de tela de esmeril de rodillo traccionador de etiquetero N*1 L/T" },
+      { sector: "4 - Etiquetas", id: 4220, motivo: "Cambio de tela de esmeril de rodillo traccionador de etiquetero N*2 L/O" },
+      { sector: "4 - Etiquetas", id: 4221, motivo: "Cambio de tela de esmeril de rodillo traccionador de etiquetero N*2 L/T" },
+      { sector: "4 - Etiquetas", id: 4222, motivo: "Rotura de caja de transmisión de cardán" },
+      { sector: "4 - Etiquetas", id: 4223, motivo: "Se sale polea de etiquetero N*1" },
+      { sector: "4 - Etiquetas", id: 4224, motivo: "Se sale polea de etiquetero N*2" },
+      { sector: "4 - Etiquetas", id: 4225, motivo: "Se sale correa de etiquetero N*1" },
+      { sector: "4 - Etiquetas", id: 4226, motivo: "Se sale correa de etiquetero N*2" },
+      { sector: "4 - Etiquetas", id: 4227, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4228, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4229, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4230, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4231, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4232, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4233, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4234, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4235, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4236, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4237, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4238, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4239, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4240, motivo: "Problema de aspiración" },
+      { sector: "4 - Etiquetas", id: 4241, motivo: "Lumbrera floja de etiquetero N*1" },
+      { sector: "4 - Etiquetas", id: 4242, motivo: "Lumbrera floja de etiquetero N*2" },
+      { sector: "4 - Etiquetas", id: 4243, motivo: "Falla sensor de etiquetas L/O" },
+      { sector: "4 - Etiquetas", id: 4244, motivo: "Falla sensor de etiquetas L/T" },
+      { sector: "4 - Etiquetas", id: 4245, motivo: "Falla descartador" },
+      { sector: "4 - Etiquetas", id: 4246, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4247, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4248, motivo: "" },
+      { sector: "4 - Etiquetas", id: 4249, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4250, motivo: "Pañal pinchado" },
+      { sector: "5 - plegado / corte", id: 4251, motivo: "Regulación de plegado" },
+      { sector: "5 - plegado / corte", id: 4252, motivo: "Cambio de lubricadores de corte por rodadura" },
+      { sector: "5 - plegado / corte", id: 4253, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4254, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4255, motivo: "Se traba línea en rodillo traccionador" },
+      { sector: "5 - plegado / corte", id: 4256, motivo: "Cambio de correa de rodillo traccionador" },
+      { sector: "5 - plegado / corte", id: 4257, motivo: "Cambio de rodillo traccionador" },
+      { sector: "5 - plegado / corte", id: 4258, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4259, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4260, motivo: "Cambio de banda N*15 - anterior a primera tracción" },
+      { sector: "5 - plegado / corte", id: 4261, motivo: "Cambio de banda N*15 - posterior al corte por rodadura" },
+      { sector: "5 - plegado / corte", id: 4262, motivo: "Cambio de banda N*17 - mesa de plegado" },
+      { sector: "5 - plegado / corte", id: 4263, motivo: "Cambio de banda N*16 - plegado aletas" },
+      { sector: "5 - plegado / corte", id: 4264, motivo: "Cambio de banda N*18 - anterior inferior al corte final" },
+      { sector: "5 - plegado / corte", id: 4265, motivo: "Cambio de banda N*19 - anterior superior al corte final" },
+      { sector: "5 - plegado / corte", id: 4266, motivo: "Cambio de banda N*20 - posterior superior al corte final" },
+      { sector: "5 - plegado / corte", id: 4267, motivo: "Cambio de banda N*21 - posterior inferior al corte final" },
+      { sector: "5 - plegado / corte", id: 4268, motivo: "Cambio de rodamiento de mesa N*21" },
+      { sector: "5 - plegado / corte", id: 4269, motivo: "Cambio de eje de mesa N*21" },
+      { sector: "5 - plegado / corte", id: 4270, motivo: "Alineación de banda N*21" },
+      { sector: "5 - plegado / corte", id: 4271, motivo: "Cambio de correa de mesa N°21" },
+      { sector: "5 - plegado / corte", id: 4272, motivo: "Rotura de tensor" },
+      { sector: "5 - plegado / corte", id: 4273, motivo: "Rotura de caja de transmisión de cardán" },
+      { sector: "5 - plegado / corte", id: 4274, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4275, motivo: "Cambio de correa de corte anatómico" },
+      { sector: "5 - plegado / corte", id: 4276, motivo: "Regulación de corte anatómico" },
+      { sector: "5 - plegado / corte", id: 4277, motivo: "Cambio de corte anatómico" },
+      { sector: "5 - plegado / corte", id: 4278, motivo: "Variación de corte final" },
+      { sector: "5 - plegado / corte", id: 4279, motivo: "Regulación / afilado de cuchilla de corte final" },
+      { sector: "5 - plegado / corte", id: 4280, motivo: "Cambio de cuchilla de corte final" },
+      { sector: "5 - plegado / corte", id: 4281, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4282, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4283, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4284, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4285, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4286, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4287, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4288, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4289, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4290, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4291, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4292, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4293, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4294, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4295, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4296, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4297, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4298, motivo: "" },
+      { sector: "5 - plegado / corte", id: 4299, motivo: "" },
+      { sector: "6 - Trifolding", id: 4300, motivo: "Se traba pañal" },
+      { sector: "6 - Trifolding", id: 4301, motivo: "Puesta a punto de 1er módulo de espadines" },
+      { sector: "6 - Trifolding", id: 4302, motivo: "Puesta a punto de 2do módulo de espadines" },
+      { sector: "6 - Trifolding", id: 4303, motivo: "" },
+      { sector: "6 - Trifolding", id: 4304, motivo: "" },
+      { sector: "6 - Trifolding", id: 4305, motivo: "" },
+      { sector: "6 - Trifolding", id: 4306, motivo: "" },
+      { sector: "6 - Trifolding", id: 4307, motivo: "" },
+      { sector: "6 - Trifolding", id: 4308, motivo: "" },
+      { sector: "6 - Trifolding", id: 4309, motivo: "" },
+      { sector: "6 - Trifolding", id: 4310, motivo: "Se tensa correa mando trifolding" },
+      { sector: "6 - Trifolding", id: 4311, motivo: "Cambio de banda N°22" },
+      { sector: "6 - Trifolding", id: 4312, motivo: "Cambio de banda N°23" },
+      { sector: "6 - Trifolding", id: 4313, motivo: "Se corta correa de mesa N°23" },
+      { sector: "6 - Trifolding", id: 4314, motivo: "Cambio de banda N°24" },
+      { sector: "6 - Trifolding", id: 4315, motivo: "Cambio de banda N°25" },
+      { sector: "6 - Trifolding", id: 4316, motivo: "Cambio de banda N°26" },
+      { sector: "6 - Trifolding", id: 4317, motivo: "Cambio de banda N°27" },
+      { sector: "6 - Trifolding", id: 4318, motivo: "Cambio de banda N°28" },
+      { sector: "6 - Trifolding", id: 4319, motivo: "Cambio de banda N°29" },
+      { sector: "6 - Trifolding", id: 4320, motivo: "Cambio de banda N°30" },
+      { sector: "6 - Trifolding", id: 4321, motivo: "Cambio de banda N°31" },
+      { sector: "6 - Trifolding", id: 4322, motivo: "Cambio de banda N°32" },
+      { sector: "6 - Trifolding", id: 4323, motivo: "Problema con motor de mesa N°32" },
+      { sector: "6 - Trifolding", id: 4324, motivo: "Cambio de banda N°33" },
+      { sector: "6 - Trifolding", id: 4325, motivo: "Cambio de rodamientos mesa N°33" },
+      { sector: "6 - Trifolding", id: 4326, motivo: "Rotura de caja de transmisión de cardán" },
+      { sector: "6 - Trifolding", id: 4327, motivo: "Ajuste de correa de espadines" },
+      { sector: "6 - Trifolding", id: 4328, motivo: "" },
+      { sector: "6 - Trifolding", id: 4329, motivo: "" },
+      { sector: "6 - Trifolding", id: 4330, motivo: "Problema con corte anatómico" },
+      { sector: "6 - Trifolding", id: 4331, motivo: "Limpieza de corte anatómico" },
+      { sector: "6 - Trifolding", id: 4332, motivo: "Regulación de corte anatómico" },
+      { sector: "6 - Trifolding", id: 4333, motivo: "Cambio de correa 1600 de corte anatómico" },
+      { sector: "6 - Trifolding", id: 4334, motivo: "" },
+      { sector: "6 - Trifolding", id: 4335, motivo: "Se sale correa del trifolding" },
+      { sector: "6 - Trifolding", id: 4336, motivo: "Tensado de correas del trifolding" },
+      { sector: "6 - Trifolding", id: 4337, motivo: "Se corta correa de mando trifolding" },
+      { sector: "6 - Trifolding", id: 4338, motivo: "" },
+      { sector: "6 - Trifolding", id: 4339, motivo: "" },
+      { sector: "6 - Trifolding", id: 4340, motivo: "" },
+      { sector: "6 - Trifolding", id: 4341, motivo: "" },
+      { sector: "6 - Trifolding", id: 4342, motivo: "" },
+      { sector: "6 - Trifolding", id: 4343, motivo: "" },
+      { sector: "6 - Trifolding", id: 4344, motivo: "" },
+      { sector: "6 - Trifolding", id: 4345, motivo: "" },
+      { sector: "6 - Trifolding", id: 4346, motivo: "" },
+      { sector: "6 - Trifolding", id: 4347, motivo: "" },
+      { sector: "6 - Trifolding", id: 4348, motivo: "" },
+      { sector: "6 - Trifolding", id: 4349, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4350, motivo: "Puesta a punto de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4351, motivo: "Se traba pañal en entrada de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4352, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4353, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4354, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4355, motivo: "Problema con stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4356, motivo: "Se apaga stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4357, motivo: "Falla sensor de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4358, motivo: "Sigue de largo stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4359, motivo: "Stacker cuenta mal" },
+      { sector: "7 - Stacker / Selladora", id: 4360, motivo: "No completa el ciclo el stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4361, motivo: "Falla pistón de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4362, motivo: "Falla servomotor de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4363, motivo: "Se sale empujador" },
+      { sector: "7 - Stacker / Selladora", id: 4364, motivo: "Problema de compactación en stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4365, motivo: "Se sale cadena de guía de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4366, motivo: "Cambio de bulón de boquilla de stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4367, motivo: "Rotura de conector de manguera de aire del stacker" },
+      { sector: "7 - Stacker / Selladora", id: 4368, motivo: "Cambio de regulador de aire de cilindro empujador" },
+      { sector: "7 - Stacker / Selladora", id: 4369, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4370, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4371, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4372, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4373, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4374, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4375, motivo: "Se apaga selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4376, motivo: "Problema con selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4377, motivo: "Puesta a punto de selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4378, motivo: "Cambio de teflón de selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4379, motivo: "Cambio de rodamiento" },
+      { sector: "7 - Stacker / Selladora", id: 4380, motivo: "Cambio de rodamiento 690" },
+      { sector: "7 - Stacker / Selladora", id: 4381, motivo: "Se quema resistencia de selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4382, motivo: "Cambio de mordaza de selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4383, motivo: "Problema con sensores de selladora" },
+      { sector: "7 - Stacker / Selladora", id: 4384, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4385, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4386, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4387, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4388, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4389, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4390, motivo: "Falla inkjet" },
+      { sector: "7 - Stacker / Selladora", id: 4391, motivo: "Problema de impresión" },
+      { sector: "7 - Stacker / Selladora", id: 4392, motivo: "Cambio de cartucho de inkjet" },
+      { sector: "7 - Stacker / Selladora", id: 4393, motivo: "No cambia de fecha la inkjet" },
+      { sector: "7 - Stacker / Selladora", id: 4394, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4395, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4396, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4397, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4398, motivo: "" },
+      { sector: "7 - Stacker / Selladora", id: 4399, motivo: "" },
+      { sector: "8 - Elastano", id: 4400, motivo: "Se cortan elastanos" },
+      { sector: "8 - Elastano", id: 4401, motivo: "" },
+      { sector: "8 - Elastano", id: 4402, motivo: "" },
+      { sector: "8 - Elastano", id: 4403, motivo: "" },
+      { sector: "8 - Elastano", id: 4404, motivo: "" },
+      { sector: "8 - Elastano", id: 4405, motivo: "Cambio de correa de módulo de elastanos" },
+      { sector: "8 - Elastano", id: 4406, motivo: "" },
+      { sector: "8 - Elastano", id: 4407, motivo: "" },
+      { sector: "8 - Elastano", id: 4408, motivo: "" },
+      { sector: "8 - Elastano", id: 4409, motivo: "" },
+      { sector: "8 - Elastano", id: 4410, motivo: "Rotura de rodillo pisador de elastanos" },
+      { sector: "8 - Elastano", id: 4411, motivo: "Cambio de rodamiento" },
+      { sector: "8 - Elastano", id: 4412, motivo: "Se sale rodillo pasador de elastano" },
+      { sector: "8 - Elastano", id: 4413, motivo: "" },
+      { sector: "8 - Elastano", id: 4414, motivo: "" },
+      { sector: "8 - Elastano", id: 4415, motivo: "" },
+      { sector: "8 - Elastano", id: 4416, motivo: "" },
+      { sector: "8 - Elastano", id: 4417, motivo: "" },
+      { sector: "8 - Elastano", id: 4418, motivo: "" },
+      { sector: "8 - Elastano", id: 4419, motivo: "" },
+      { sector: "8 - Elastano", id: 4420, motivo: "" },
+      { sector: "8 - Elastano", id: 4421, motivo: "" },
+      { sector: "8 - Elastano", id: 4422, motivo: "" },
+      { sector: "8 - Elastano", id: 4423, motivo: "" },
+      { sector: "8 - Elastano", id: 4424, motivo: "" },
+      { sector: "8 - Elastano", id: 4425, motivo: "Aplicación de adhesivo" },
+      { sector: "8 - Elastano", id: 4426, motivo: "Revisión de pistola de aplicador de elastano L/O" },
+      { sector: "8 - Elastano", id: 4427, motivo: "Revisión de pistola de aplicador de elastano L/T" },
+      { sector: "8 - Elastano", id: 4428, motivo: "Limpieza de rosetas de aplicador L/O" },
+      { sector: "8 - Elastano", id: 4429, motivo: "Limpieza de rosetas de aplicador L/T" },
+      { sector: "8 - Elastano", id: 4430, motivo: "Cambio de roseta de aplicador L/O" },
+      { sector: "8 - Elastano", id: 4431, motivo: "Cambio de roseta de aplicador L/T" },
+      { sector: "8 - Elastano", id: 4432, motivo: "Cambio de electroválvula de pistola de elastano L/O" },
+      { sector: "8 - Elastano", id: 4433, motivo: "Cambio de electroválvula de pistola de elastano L/T" },
+      { sector: "8 - Elastano", id: 4434, motivo: "Pérdida de adhesivo en bomba de colero de elastano" },
+      { sector: "8 - Elastano", id: 4435, motivo: "Pérdida de adhesivo en manguera de aplicador de elastano" },
+      { sector: "8 - Elastano", id: 4436, motivo: "Pérdida en aplicador de adhesivo de elastano" },
+      { sector: "8 - Elastano", id: 4437, motivo: "" },
+      { sector: "8 - Elastano", id: 4438, motivo: "" },
+      { sector: "8 - Elastano", id: 4439, motivo: "" },
+      { sector: "8 - Elastano", id: 4440, motivo: "" },
+      { sector: "8 - Elastano", id: 4441, motivo: "" },
+      { sector: "8 - Elastano", id: 4442, motivo: "" },
+      { sector: "8 - Elastano", id: 4443, motivo: "" },
+      { sector: "8 - Elastano", id: 4444, motivo: "" },
+      { sector: "8 - Elastano", id: 4445, motivo: "" },
+      { sector: "8 - Elastano", id: 4446, motivo: "" },
+      { sector: "8 - Elastano", id: 4447, motivo: "" },
+      { sector: "8 - Elastano", id: 4448, motivo: "" },
+      { sector: "8 - Elastano", id: 4449, motivo: "" },
+      { sector: "9 - Barrera", id: 4450, motivo: "Se corta empalme de barrera" },
+      { sector: "9 - Barrera", id: 4451, motivo: "Se corta barrera" },
+      { sector: "9 - Barrera", id: 4452, motivo: "Se cortan elastanos de barrera" },
+      { sector: "9 - Barrera", id: 4453, motivo: "Limpieza de rodillos de barrera" },
+      { sector: "9 - Barrera", id: 4454, motivo: "Se traba barrera en termo sellado" },
+      { sector: "9 - Barrera", id: 4455, motivo: "" },
+      { sector: "9 - Barrera", id: 4456, motivo: "" },
+      { sector: "9 - Barrera", id: 4457, motivo: "" },
+      { sector: "9 - Barrera", id: 4458, motivo: "" },
+      { sector: "9 - Barrera", id: 4459, motivo: "" },
+      { sector: "9 - Barrera", id: 4460, motivo: "Se desplaza rodillo de grilon de termo sellado" },
+      { sector: "9 - Barrera", id: 4461, motivo: "Cambio de rodamientos de rodillo traccionador de barrera" },
+      { sector: "9 - Barrera", id: 4462, motivo: "" },
+      { sector: "9 - Barrera", id: 4463, motivo: "" },
+      { sector: "9 - Barrera", id: 4464, motivo: "" },
+      { sector: "9 - Barrera", id: 4465, motivo: "" },
+      { sector: "9 - Barrera", id: 4466, motivo: "" },
+      { sector: "9 - Barrera", id: 4467, motivo: "" },
+      { sector: "9 - Barrera", id: 4468, motivo: "" },
+      { sector: "9 - Barrera", id: 4469, motivo: "" },
+      { sector: "9 - Barrera", id: 4470, motivo: "" },
+      { sector: "9 - Barrera", id: 4471, motivo: "" },
+      { sector: "9 - Barrera", id: 4472, motivo: "" },
+      { sector: "9 - Barrera", id: 4473, motivo: "" },
+      { sector: "9 - Barrera", id: 4474, motivo: "" },
+      { sector: "9 - Barrera", id: 4475, motivo: "Regulación de bomba de adhesivo de elastano de barrera" },
+      { sector: "9 - Barrera", id: 4476, motivo: "Purga de aplicador de adhesivo de elastano de barrera" },
+      { sector: "9 - Barrera", id: 4477, motivo: "Falla aplicación de barrera L/O" },
+      { sector: "9 - Barrera", id: 4478, motivo: "Falla aplicación de barrera L/T" },
+      { sector: "9 - Barrera", id: 4479, motivo: "Perdida de aplicador de barrera L/O" },
+      { sector: "9 - Barrera", id: 4480, motivo: "Perdida de aplicador de barrera L/T" },
+      { sector: "9 - Barrera", id: 4481, motivo: "Problema con aplicación de intermitente de barrera L/O" },
+      { sector: "9 - Barrera", id: 4482, motivo: "Problema con aplicación de intermitente de barrera L/T" },
+      { sector: "9 - Barrera", id: 4483, motivo: "Problema con cuchilla de corte longitudinal de barrera" },
+      { sector: "9 - Barrera", id: 4484, motivo: "" },
+      { sector: "9 - Barrera", id: 4485, motivo: "" },
+      { sector: "9 - Barrera", id: 4486, motivo: "" },
+      { sector: "9 - Barrera", id: 4487, motivo: "" },
+      { sector: "9 - Barrera", id: 4488, motivo: "" },
+      { sector: "9 - Barrera", id: 4489, motivo: "" },
+      { sector: "9 - Barrera", id: 4490, motivo: "" },
+      { sector: "9 - Barrera", id: 4491, motivo: "" },
+      { sector: "9 - Barrera", id: 4492, motivo: "" },
+      { sector: "9 - Barrera", id: 4493, motivo: "" },
+      { sector: "9 - Barrera", id: 4494, motivo: "" },
+      { sector: "9 - Barrera", id: 4495, motivo: "" },
+      { sector: "9 - Barrera", id: 4496, motivo: "" },
+      { sector: "9 - Barrera", id: 4497, motivo: "" },
+      { sector: "9 - Barrera", id: 4498, motivo: "" },
+      { sector: "9 - Barrera", id: 4499, motivo: "" },
+      { sector: "9 - Barrera", id: 4500, motivo: "" }
+    ];
+
+    // Cargar Sectores Únicos en el <select>
+    const selectSector = document.getElementById('searchSector');
+    const sectoresUnicos = [...new Set(paradasData.map(item => item.sector))];
+    sectoresUnicos.forEach(sec => {
+      const option = document.createElement('option');
+      option.value = sec;
+      option.textContent = sec;
+      selectSector.appendChild(option);
+    });
+
+    // Renderizar Tabla
+    const tableBody = document.getElementById('tableBody');
+    const countDisplay = document.getElementById('countDisplay');
+
+    function renderTable(data) {
+      tableBody.innerHTML = '';
+      countDisplay.textContent = data.length;
+
+      if (data.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="3" class="no-results">No se encontraron resultados para la búsqueda.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.sector}</td>
+          <td style="text-align: center;"><span class="badge-id">${item.id}</span></td>
+          <td>${item.motivo || '<i style="color:#aaa;">(En blanco)</i>'}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Filtrar Datos en tiempo real
+    function filterData() {
+      const genVal = document.getElementById('searchGeneral').value.toLowerCase().trim();
+      const secVal = document.getElementById('searchSector').value;
+      const idVal = document.getElementById('searchID').value.trim();
+      const motVal = document.getElementById('searchMotivo').value.toLowerCase().trim();
+
+      const filtered = paradasData.filter(item => {
+        const matchGen = genVal === '' || 
+          item.sector.toLowerCase().includes(genVal) || 
+          item.id.toString().includes(genVal) || 
+          item.motivo.toLowerCase().includes(genVal);
+
+        const matchSec = secVal === '' || item.sector === secVal;
+        const matchID = idVal === '' || item.id.toString().includes(idVal);
+        const matchMot = motVal === '' || item.motivo.toLowerCase().includes(motVal);
+
+        return matchGen && matchSec && matchID && matchMot;
+      });
+
+      renderTable(filtered);
+    }
+
+    // Resetear Filtros
+    function resetFilters() {
+      document.getElementById('searchGeneral').value = '';
+      document.getElementById('searchSector').value = '';
+      document.getElementById('searchID').value = '';
+      document.getElementById('searchMotivo').value = '';
+      renderTable(paradasData);
+    }
+
+    // Event Listeners
+    document.getElementById('searchGeneral').addEventListener('input', filterData);
+    document.getElementById('searchSector').addEventListener('change', filterData);
+    document.getElementById('searchID').addEventListener('input', filterData);
+    document.getElementById('searchMotivo').addEventListener('input', filterData);
+
+    // Carga Inicial
+    renderTable(paradasData);
+  </script>
+</body>
+</html>
