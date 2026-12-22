@@ -198,7 +198,32 @@ tbody tr:hover {
   font-style: italic;
   white-space: normal;
 }
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
 
+.btn-nav {
+  flex: 1;
+  display: block;
+  padding: 12px 10px;
+  background-color: var(--secondary);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-nav:hover {
+  background-color: var(--primary);
+}
+
+.btn-nav:active {
+  transform: scale(0.98);
+}
 /* ============================
    Responsive (Móviles/Tablets)
    ============================ */
