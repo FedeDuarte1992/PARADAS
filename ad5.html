@@ -81,243 +81,520 @@
   <script>
     // JS: Base de Datos completa (Códigos 4000 al 4500)
     const paradasData = [
-      { sector: "1 - molino", id: 5050, motivo: "Limpieza de cajones de vacío" },
-      { sector: "1 - molino", id: 5051, motivo: "Se traba celulosa en entrador de molino" },
-      { sector: "1 - molino", id: 5052, motivo: "Corrección de tamburo" },
-      { sector: "1 - molino", id: 5053, motivo: "Rotura de sensor de elevador de celulosa" },
-      { sector: "1 - molino", id: 5054, motivo: "No funciona elevador de celulosa" },
-      { sector: "1 - molino", id: 5055, motivo: "Se corta cadena de elevador de celulosa" },
-      { sector: "1 - molino", id: 5056, motivo: "Se traba entrador de celulosa" },
-      { sector: "1 - molino", id: 5057, motivo: "Cambio de rodamientos de entrador de celulosa" },
-      { sector: "1 - molino", id: 5058, motivo: "Se traba manta" },
-      { sector: "1 - molino", id: 5059, motivo: "Se dobla manta" },
-      { sector: "1 - molino", id: 5060, motivo: "Malformación de manta" },
-      { sector: "1 - molino", id: 5061, motivo: "Gel fuera de la manta" },
-      { sector: "1 - molino", id: 5062, motivo: "Problema con entrador de celulosa" },
-      { sector: "1 - molino", id: 5063, motivo: "Cambio de correa del molino" },
-      { sector: "1 - molino", id: 5064, motivo: "Cambio de fieltro de molino de contracuchilla" },
-      { sector: "1 - molino", id: 5065, motivo: "Se suelta clapeta del molino" },
-      { sector: "1 - molino", id: 5067, motivo: "Revisión de contracuchilla del molino" },
-      { sector: "1 - molino", id: 5068, motivo: "Regulación de contracuchilla del molino" },
-      { sector: "1 - molino", id: 5069, motivo: "Cambio de contracuchilla del molino" },
-      { sector: "1 - molino", id: 5070, motivo: "Reemplazo de rotor de molino" },
-      { sector: "1 - molino", id: 5071, motivo: "Reemplazo de rodamientos del rotor del molino" },
-      { sector: "1 - molino", id: 5072, motivo: "Regulación/afilado de cuchilla 1 de corte de manta" },
-      { sector: "1 - molino", id: 5073, motivo: "Regulación/afilado de cuchilla 2 de corte de manta" },
-      { sector: "1 - molino", id: 5074, motivo: "Cambio de cuchilla 1 de corte de manta" },
-      { sector: "1 - molino", id: 5075, motivo: "Cambio de cuchilla 2 de corte de manta" },
-      { sector: "1 - molino", id: 5076, motivo: "Cambio de telera N°1 - robador" },
-      { sector: "1 - molino", id: 5077, motivo: "Cambio de banda N°2 - anterior al grabador" },
-      { sector: "1 - molino", id: 5078, motivo: "Cambio de banda N°2 - posterior inferior al grabador" },
-      { sector: "1 - molino", id: 5079, motivo: "Cambio de banda N°2 - posterior inferior al corte de pad" },
-      { sector: "1 - molino", id: 5080, motivo: "Cambio de banda N°3 - posterior superior al corte de pad" },
-      { sector: "1 - molino", id: 5081, motivo: "Cambio de banda N°4 - telera de transferencia" },
-      { sector: "1 - molino", id: 5082, motivo: "Cambio de eje de mesa" },
-      { sector: "1 - molino", id: 5083, motivo: "Cambio de rodamiento" },
-      { sector: "1 - molino", id: 5084, motivo: "Rotura de caja de transmisión de cardán" },
-      { sector: "1 - molino", id: 5085, motivo: "Cambio de correa" },
-      { sector: "1 - molino", id: 5086, motivo: "Ajuste de correa" },
-      { sector: "1 - molino", id: 5088, motivo: "Se traba manta en rodillo grabador, ajuste de correa" },
-      { sector: "1 - molino", id: 5089, motivo: "Se traba manta en rodillo grabador, cambio de correa" },
-      { sector: "1 - molino", id: 5090, motivo: "Falla equipo de gel" },
-      { sector: "1 - molino", id: 5091, motivo: "Se tapa filtro de equipo de gel - Falla U29" },
-      { sector: "1 - molino", id: 5092, motivo: "Cambio de filtro de equipo de gel" },
-      { sector: "1 - molino", id: 5093, motivo: "Limpieza de conducto de gel" },
-      { sector: "1 - molino", id: 5094, motivo: "Se queda sin gel la tolva" },
-      { sector: "1 - molino", id: 5095, motivo: "Se sale correa del equipo de gel" },
-      { sector: "1 - molino", id: 5096, motivo: "No funciona dosificación de gel" },
-      { sector: "2 - polietileno", id: 5100, motivo: "Se corta Polietileno" },
-      { sector: "2 - polietileno", id: 5101, motivo: "Se corta Polietileno en rodillo enfriador" },
-      { sector: "2 - polietileno", id: 5102, motivo: "Se dobla polietileno" },
-      { sector: "2 - polietileno", id: 5103, motivo: "Se pega polietileno" },
-      { sector: "2 - polietileno", id: 5104, motivo: "Falla arrimador de poli" },
-      { sector: "2 - polietileno", id: 5105, motivo: "Poli fallado" },
-      { sector: "2 - polietileno", id: 5106, motivo: "Cambio de bobina de poli" },
-      { sector: "2 - polietileno", id: 5110, motivo: "Cambio de banda N°5 - pegado de pañal" },
-      { sector: "2 - polietileno", id: 5111, motivo: "Cambio de banda N°6 - anterior a 1er tracción" },
-      { sector: "2 - polietileno", id: 5112, motivo: "Cambio de banda N°6 - posterior a 1er tracción" },
-      { sector: "2 - polietileno", id: 5113, motivo: "Cambio de eje de mesa" },
-      { sector: "2 - polietileno", id: 5114, motivo: "Cambio de rodamiento" },
-      { sector: "2 - polietileno", id: 5115, motivo: "Rotura de caja de trasmisión de cardan" },
-      { sector: "2 - polietileno", id: 5116, motivo: "Cambio de correa" },
-      { sector: "2 - polietileno", id: 5117, motivo: "Ajuste de correa" },
-      { sector: "2 - polietileno", id: 5118, motivo: "Cambio / ajuste de polea" },
-      { sector: "2 - polietileno", id: 5119, motivo: "Revisión de transmisión" },
-      { sector: "2 - polietileno", id: 5120, motivo: "Pinchadura en debobinador de poli derecho" },
-      { sector: "2 - polietileno", id: 5121, motivo: "Pinchadura en debobinador de poli izquierdo" },
-      { sector: "2 - polietileno", id: 5122, motivo: "Cambio de correa de debobinador" },
-      { sector: "2 - polietileno", id: 5123, motivo: "Cambio de manguera de aire de empalmador de poli" },
-      { sector: "2 - polietileno", id: 5124, motivo: "Extracción / colocación de debobinador de poli" },
-      { sector: "2 - polietileno", id: 5130, motivo: "Problema en aplicador de polietileno" },
-      { sector: "2 - polietileno", id: 5131, motivo: "Purga de aplicador de polietileno" },
-      { sector: "2 - polietileno", id: 5132, motivo: "Limpieza de aplicador de polietileno" },
-      { sector: "2 - polietileno", id: 5133, motivo: "Limpieza de pistola de aplicador de polietileno" },
-      { sector: "2 - polietileno", id: 5134, motivo: "No levanta temperatura el colero del poli" },
-      { sector: "2 - polietileno", id: 5135, motivo: "Falla colero de poli" },
-      { sector: "2 - polietileno", id: 5137, motivo: "Pérdida de adhesivo en bomba de colero de polietileno" },
-      { sector: "2 - polietileno", id: 5138, motivo: "Pérdida de adhesivo en manguera de aplicador de polietileno" },
-      { sector: "2 - polietileno", id: 5139, motivo: "Pérdida en aplicador de adhesivo de polietileno" },
-      { sector: "2 - polietileno", id: 5140, motivo: "Limpieza de filtros del colero" },
-      { sector: "2 - polietileno", id: 5141, motivo: "Cambio de filtros de colero de poli" },
-      { sector: "2 - polietileno", id: 5142, motivo: "Limpieza de frente del aplicador de poli" },
-      { sector: "3 - tnt", id: 5150, motivo: "Se corta TNT blanca" },
-      { sector: "3 - tnt", id: 5151, motivo: "Se corta empalme de TNT blanca" },
-      { sector: "3 - tnt", id: 5152, motivo: "Falla empalmador de TNT blanca" },
-      { sector: "3 - tnt", id: 5155, motivo: "Cambio de rodillo pisador de TNT blanca L/O" },
-      { sector: "3 - tnt", id: 5156, motivo: "Cambio de rodillo pisador de TNT blanca L/T" },
-      { sector: "3 - tnt", id: 5157, motivo: "Trabajos en el compensador de TNT" },
-      { sector: "3 - tnt", id: 5160, motivo: "Falla de colero de TNT blanca" },
-      { sector: "3 - tnt", id: 5161, motivo: "Falla bomba de colero" },
-      { sector: "3 - tnt", id: 5162, motivo: "Purga de aplicador de TNT blanca" },
-      { sector: "3 - tnt", id: 5163, motivo: "Se corta aplicación de TNT blanca" },
-      { sector: "3 - tnt", id: 5164, motivo: "Cambio de filtros de colero de TNT blanca" },
-      { sector: "3 - tnt", id: 5165, motivo: "Pérdida de adhesivo en bomba de colero de TNT blanca" },
-      { sector: "3 - tnt", id: 5166, motivo: "Pérdida de adhesivo en manguera de aplicador de TNT blanca" },
-      { sector: "3 - tnt", id: 5167, motivo: "Pérdida en aplicador de adhesivo de TNT blanca" },
-      { sector: "3 - tnt", id: 5168, motivo: "Limpieza de pistolas de TNT blanca" },
-      { sector: "3 - tnt", id: 5169, motivo: "Limpieza de platina de TNT blanca" },
-      { sector: "3 - tnt", id: 5170, motivo: "Limpieza de rodillos pasantes de TNT blanca" },
-      { sector: "3 - tnt", id: 5175, motivo: "Se corta TNT verde" },
-      { sector: "3 - tnt", id: 5178, motivo: "Ajuste de correa de TNT verde" },
-      { sector: "3 - tnt", id: 5179, motivo: "Cambio de correa de TNT verde" },
-      { sector: "3 - tnt", id: 5180, motivo: "Problema con aplicador de TNT verde" },
-      { sector: "3 - tnt", id: 5181, motivo: "Limpieza de rosetas de módulo de TNT verde" },
-      { sector: "3 - tnt", id: 5182, motivo: "Limpieza de pistolas de TNT verde" },
-      { sector: "3 - tnt", id: 5183, motivo: "Cambio de pistolas de TNT verde" },
-      { sector: "3 - tnt", id: 5190, motivo: "Cambio de eje de mesa" },
-      { sector: "3 - tnt", id: 5191, motivo: "Cambio de rodamiento" },
-      { sector: "3 - tnt", id: 5192, motivo: "Rotura de caja de transmisión de cardan" },
-      { sector: "3 - tnt", id: 5193, motivo: "Cambio de correa" },
-      { sector: "3 - tnt", id: 5194, motivo: "Ajuste de correa" },
-      { sector: "3 - tnt", id: 5195, motivo: "Cambio / ajuste de polea" },
-      { sector: "3 - tnt", id: 5196, motivo: "Revisión de transmisión" },
-      { sector: "4 - etiqueta", id: 5200, motivo: "Se corta etiqueta" },
-      { sector: "4 - etiqueta", id: 5201, motivo: "Se traba pañal" },
-      { sector: "4 - etiqueta", id: 5202, motivo: "Etiqueta pegada en pisador" },
-      { sector: "4 - etiqueta", id: 5203, motivo: "Cambio lubricador de etiqueta" },
-      { sector: "4 - etiqueta", id: 5205, motivo: "Problema con etiquetero L/O" },
-      { sector: "5 - plegado", id: 5250, motivo: "Pañal pinchado" },
-      { sector: "5 - plegado", id: 5251, motivo: "Regulación de plegado" },
-      { sector: "5 - plegado", id: 5252, motivo: "Limpieza de chapas del plegado" },
-      { sector: "5 - plegado", id: 5255, motivo: "Se traba linea en rodillo traccionador" },
-      { sector: "5 - plegado", id: 5256, motivo: "Cambio de correa de rodillo traccionador" },
-      { sector: "5 - plegado", id: 5257, motivo: "Cambio de rodillo traccionador" },
-      { sector: "5 - plegado", id: 5258, motivo: "Cambio de banda N°8 - bandas laterales del plegado" },
-      { sector: "5 - plegado", id: 5259, motivo: "Cambio de banda N°9 - banda central mea del plegado" },
-      { sector: "5 - plegado", id: 5260, motivo: "Cambio de banda N°10 - posterior superior a última tracción" },
-      { sector: "5 - plegado", id: 5261, motivo: "Cambio de banda N°11 - posterior inferior a última tracción" },
-      { sector: "5 - plegado", id: 5262, motivo: "Cambio de banda N°12 - posterior superior al corte final" },
-      { sector: "5 - plegado", id: 5263, motivo: "Cambio de banda N°13 - posterior inferior al corte final" },
-      { sector: "5 - plegado", id: 5271, motivo: "Se barre correa de mesa de plegado" },
-      { sector: "5 - plegado", id: 5272, motivo: "Rotura de tensor" },
-      { sector: "5 - plegado", id: 5273, motivo: "Rotura de caja de transmisión de cardán" },
-      { sector: "5 - plegado", id: 5278, motivo: "Variación de corte final" },
-      { sector: "5 - plegado", id: 5279, motivo: "Regulación / afilado de cuchilla de corte final" },
-      { sector: "5 - plegado", id: 5280, motivo: "Cambio de cuchilla de corte final" },
-      { sector: "5 - plegado", id: 5281, motivo: "Ajuste de correa de corte final" },
-      { sector: "5 - plegado", id: 5282, motivo: "Cambio de eje de mesa" },
-      { sector: "5 - plegado", id: 5283, motivo: "Cambio de rodamiento" },
-      { sector: "5 - plegado", id: 5284, motivo: "Rotura de caja de transmisión de cardán" },
-      { sector: "5 - plegado", id: 5285, motivo: "Cambio de correa" },
-      { sector: "5 - plegado", id: 5286, motivo: "Ajuste de correa" },
-      { sector: "5 - plegado", id: 5287, motivo: "Cambio / ajuste de polea" },
-      { sector: "5 - plegado", id: 5288, motivo: "Revisión de transmisión" },
-      { sector: "6 - trifolding", id: 5300, motivo: "Se traba pañal" },
-      { sector: "6 - trifolding", id: 5301, motivo: "Puesta a punto de 1er módulo de espadines" },
-      { sector: "6 - trifolding", id: 5302, motivo: "Puesta a punto de 2do módulo de espadines" },
-      { sector: "6 - trifolding", id: 5310, motivo: "Cambio de banda N°14 - telera superior de trifolding" },
-      { sector: "6 - trifolding", id: 5311, motivo: "Cambio de banda N°15 - superior larga de trifolding" },
-      { sector: "6 - trifolding", id: 5312, motivo: "Cambio de banda N°16 - inferior larga de trifolding" },
-      { sector: "6 - trifolding", id: 5313, motivo: "Cambio de banda N°17 - inferior posterior al 2° espadín" },
-      { sector: "6 - trifolding", id: 5314, motivo: "Cambio de banda N°18 - superior posterior al 2° espadín" },
-      { sector: "6 - trifolding", id: 5315, motivo: "Cambio de banda N°19 - banda descartador" },
-      { sector: "6 - trifolding", id: 5316, motivo: "Cambio de banda N°20 - superior posterior al descartador" },
-      { sector: "6 - trifolding", id: 5317, motivo: "Cambio de banda N°20 - inferior posterior al descartador" },
-      { sector: "6 - trifolding", id: 5318, motivo: "Cambio de banda N°21 - superior salida de máquina" },
-      { sector: "6 - trifolding", id: 5319, motivo: "Cambio de banda N°22 - inferior salida de máquina" },
-      { sector: "6 - trifolding", id: 5320, motivo: "Cambio de banda N°24 - larga entrada al stacker" },
-      { sector: "6 - trifolding", id: 5330, motivo: "Ajuste de correa de espadines" },
-      { sector: "6 - trifolding", id: 5331, motivo: "Se sale correa del trifolding" },
-      { sector: "6 - trifolding", id: 5332, motivo: "Tensado de correas del trifolding" },
-      { sector: "6 - trifolding", id: 5333, motivo: "Se corta correa de mando trifolding" },
-      { sector: "6 - trifolding", id: 5340, motivo: "Cambio de eje de mesa" },
-      { sector: "6 - trifolding", id: 5341, motivo: "Cambio de rodamiento" },
-      { sector: "6 - trifolding", id: 5342, motivo: "Rotura de caja de transmisión de cardán" },
-      { sector: "6 - trifolding", id: 5343, motivo: "Cambio de correa" },
-      { sector: "6 - trifolding", id: 5344, motivo: "Ajuste de correa" },
-      { sector: "6 - trifolding", id: 5345, motivo: "Cambio / ajuste de polea" },
-      { sector: "6 - trifolding", id: 5346, motivo: "Revisión de transmisión" },
-      { sector: "7 - stacker", id: 5350, motivo: "Se traba pañal en entrada de stacker" },
-      { sector: "7 - stacker", id: 5351, motivo: "Puesta a punto de stacker" },
-      { sector: "7 - stacker", id: 5352, motivo: "Cambio a una boquilla" },
-      { sector: "7 - stacker", id: 5353, motivo: "Limpieza de paletas de stacker" },
-      { sector: "7 - stacker", id: 5354, motivo: "Rotura de paletas del stacker" },
-      { sector: "7 - stacker", id: 5355, motivo: "Problema con stacker" },
-      { sector: "7 - stacker", id: 5356, motivo: "Se apaga stacker" },
-      { sector: "7 - stacker", id: 5357, motivo: "Falla sensor de stacker" },
-      { sector: "7 - stacker", id: 5358, motivo: "Sigue de largo stacker" },
-      { sector: "7 - stacker", id: 5359, motivo: "Stacker cuenta mal" },
-      { sector: "7 - stacker", id: 5360, motivo: "No completa el ciclo el stacker" },
-      { sector: "7 - stacker", id: 5361, motivo: "Falla pistón de stacker" },
-      { sector: "7 - stacker", id: 5362, motivo: "Falla servomotor de stacker" },
-      { sector: "7 - stacker", id: 5363, motivo: "Se sale empujador" },
-      { sector: "7 - stacker", id: 5364, motivo: "Problema de compactación en stacker" },
-      { sector: "7 - stacker", id: 5365, motivo: "Se sale cadena de guía de stacker" },
-      { sector: "7 - stacker", id: 5366, motivo: "Cambio de bulón de boquilla de stacker" },
-      { sector: "7 - stacker", id: 5367, motivo: "Rotura de conector de manguera de aire del stacker" },
-      { sector: "7 - stacker", id: 5368, motivo: "Cambio de regulador de aire de cilindro empujador" },
-      { sector: "7 - stacker", id: 5369, motivo: "Cambio de correa del stacker" },
-      { sector: "7 - stacker", id: 5370, motivo: "Corrección de posición de cadena del stacker" },
-      { sector: "7 - stacker", id: 5371, motivo: "Se corta correa del stacker" },
-      { sector: "7 - stacker", id: 5372, motivo: "Puesta a punto de cadena del stacker" },
-      { sector: "7 - stacker", id: 5373, motivo: "Se traba stacker en caída de pañal" },
-      { sector: "7 - stacker", id: 5374, motivo: "Regulación de peines del compactador" },
-      { sector: "7 - stacker", id: 5375, motivo: "Cambio de laterales del compactador" },
-      { sector: "7 - stacker", id: 5376, motivo: "Cambio de fieltros de empujadores" },
-      { sector: "7 - stacker", id: 5380, motivo: "Cambio de teflón de boquilla de stacker" },
-      { sector: "7 - stacker", id: 5390, motivo: "Cambio de eje de mesa" },
-      { sector: "7 - stacker", id: 5391, motivo: "Cambio de rodamiento" },
-      { sector: "7 - stacker", id: 5392, motivo: "Rotura de caja de transmisión" },
-      { sector: "7 - stacker", id: 5393, motivo: "Cambio de correa" },
-      { sector: "7 - stacker", id: 5394, motivo: "Ajuste de correa" },
-      { sector: "7 - stacker", id: 5395, motivo: "Cambio / ajuste de polea" },
-      { sector: "7 - stacker", id: 5396, motivo: "Revisión de transmisión" },
-      { sector: "8 - selladora", id: 5400, motivo: "Se apaga selladora" },
-      { sector: "8 - selladora", id: 5401, motivo: "Problema con selladora" },
-      { sector: "8 - selladora", id: 5402, motivo: "Puesta a punto de selladora / regulación de selladora" },
-      { sector: "8 - selladora", id: 5403, motivo: "Pinchadura de pañal en selladora" },
-      { sector: "8 - selladora", id: 5404, motivo: "Se traba paquete" },
-      { sector: "8 - selladora", id: 5405, motivo: "Se traba brazo empujador en unidad de sellado" },
-      { sector: "8 - selladora", id: 5406, motivo: "Se va de punto brazo empujador" },
-      { sector: "8 - selladora", id: 5407, motivo: "Sale paquete abierto" },
-      { sector: "8 - selladora", id: 5410, motivo: "Problema con las bolsas" },
-      { sector: "8 - selladora", id: 5411, motivo: "Faltan bolsas en banda transportadora" },
-      { sector: "8 - selladora", id: 5412, motivo: "No se abre bolsa" },
-      { sector: "8 - selladora", id: 5413, motivo: "Se sale perno de banda transportadora" },
-      { sector: "8 - selladora", id: 5414, motivo: "Cambio de chapa aprieta bolsas" },
-      { sector: "8 - selladora", id: 5415, motivo: "Cambio de tope aprieta bolsas lateral" },
-      { sector: "8 - selladora", id: 5420, motivo: "Cambio de teflón de selladora" },
-      { sector: "8 - selladora", id: 5421, motivo: "Se quema resistencia de selladora" },
-      { sector: "8 - selladora", id: 5422, motivo: "Cambio de mordaza de selladora" },
-      { sector: "8 - selladora", id: 5423, motivo: "Cambio de cuchilla de selladora" },
-      { sector: "8 - selladora", id: 5425, motivo: "Falla sensor de selladora" },
-      { sector: "8 - selladora", id: 5426, motivo: "Cambio de chapa anterior a unidad de sellado" },
-      { sector: "8 - selladora", id: 5427, motivo: "Se traba flecha de cierre de bolsa" },
-      { sector: "8 - selladora", id: 5428, motivo: "Cambio de mangueras de aire comprimido" },
-      { sector: "8 - selladora", id: 5429, motivo: "Cambio de bomba de aspiración" },
-      { sector: "8 - selladora", id: 5430, motivo: "Cambio de mangueras de aspiración" },
-      { sector: "8 - selladora", id: 5431, motivo: "Limpieza de succionadores de bolsa" },
-      { sector: "8 - selladora", id: 5435, motivo: "Falla inkjet" },
-      { sector: "8 - selladora", id: 5436, motivo: "Problema de impresión" },
-      { sector: "8 - selladora", id: 5437, motivo: "Cambio de cartucho de inkjet" },
-      { sector: "8 - selladora", id: 5438, motivo: "No cambia fecha la inkjet" },
-      { sector: "8 - selladora", id: 5440, motivo: "Cambio de eje de mesa" },
-      { sector: "8 - selladora", id: 5441, motivo: "Cambio de rodamiento" },
-      { sector: "8 - selladora", id: 5442, motivo: "Rotura de caja de trasmisión" },
-      { sector: "8 - selladora", id: 5443, motivo: "Cambio de correa" },
-      { sector: "8 - selladora", id: 5444, motivo: "Ajuste de correa" },
-      { sector: "8 - selladora", id: 5445, motivo: "Cambio / ajuste de polea" },
-      { sector: "8 - selladora", id: 5446, motivo: "Revisión de transmisión" }
+      { sector: "0 - General", id: 5000, motivo: "Cambio de medida AD5" },
+
+{ sector: "0 - General", id: 5001, motivo: "Cambio de producto AD5" },
+
+{ sector: "0 - General", id: 5002, motivo: "Mantenimiento programado" },
+
+{ sector: "0 - General", id: 5003, motivo: "Arranque de máquina" },
+
+{ sector: "0 - General", id: 5004, motivo: "Cierre de planta" },
+
+{ sector: "0 - General", id: 5005, motivo: "Corte de luz" },
+
+{ sector: "0 - General", id: 5006, motivo: "Falla del compresor" },
+
+{ sector: "0 - General", id: 5010, motivo: "Se espera repuesto de PL3" },
+
+{ sector: "0 - General", id: 5011, motivo: "Falla eléctrica" },
+
+{ sector: "0 - General", id: 5012, motivo: "Falla variador principal" },
+
+{ sector: "0 - General", id: 5013, motivo: "Se para máquina sola" },
+
+{ sector: "0 - General", id: 5014, motivo: "Accionamiento de parada de emergencia" },
+
+{ sector: "0 - General", id: 5016, motivo: "Falla PLC" },
+
+{ sector: "0 - General", id: 5017, motivo: "Cambio de PLC" },
+
+{ sector: "0 - General", id: 5020, motivo: "Falta de personal" },
+
+{ sector: "0 - General", id: 5021, motivo: "Descanso del personal" },
+
+{ sector: "0 - General", id: 5022, motivo: "Reproceso de paquetes acumulados" },
+
+{ sector: "0 - General", id: 5023, motivo: "Se toma turno con máquina parada" },
+
+{ sector: "0 - General", id: 5024, motivo: "Falta Materia prima" },
+
+{ sector: "0 - General", id: 5030, motivo: "Falla aspirador principal" },
+
+{ sector: "0 - General", id: 5031, motivo: "Limpieza de aspirador principal" },
+
+{ sector: "0 - General", id: 5032, motivo: "Cambio de mangueras de aspiración" },
+
+{ sector: "0 - General", id: 5033, motivo: "Falla U17, se apaga máquina" },
+
+{ sector: "0 - General", id: 5034, motivo: "Cambio de correa de motor principal U17" },
+
+{ sector: "0 - General", id: 5035, motivo: "Reparación de tensor de motor principal U17" },
+
+{ sector: "0 - General", id: 5040, motivo: "Se vacian bolseras" },
+
+{ sector: "0 - General", id: 5041, motivo: "Cambio de bolsera" },
+
+{ sector: "0 - General", id: 5042, motivo: "Revisión de conductos de aspiración" },
+
+{ sector: "0 - General", id: 5043, motivo: "Revisión/limpieza de motor de aspiración" },
+
+{ sector: "0 - General", id: 5049, motivo: "Capacitación Seguridad e Higiene" },
+
+{ sector: "1 - Tamburo / Gel", id: 5050, motivo: "Limpieza de cajones de vacio" },
+
+{ sector: "1 - Tamburo / Gel", id: 5051, motivo: "Se traba celulosa en entrador de molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5052, motivo: "Corrección de tamburo" },
+
+{ sector: "1 - Tamburo / Gel", id: 5053, motivo: "Rotura de sensor de elevador de celulosa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5054, motivo: "No funciona elevador de celulosa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5055, motivo: "Se corta cadena de elevador de celulosa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5056, motivo: "Se traba entrador de celulosa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5057, motivo: "Cambio de rodamientos de rodillo entrador de celulosa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5058, motivo: "Se traba manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5059, motivo: "Se dobla manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5060, motivo: "Malformación de manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5061, motivo: "Gel fuera de la manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5062, motivo: "Problema con entrador de celulosa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5063, motivo: "Cambio de correa del molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5064, motivo: "Cambio de fieltro de molino de contracuchilla" },
+
+{ sector: "1 - Tamburo / Gel", id: 5065, motivo: "Se suelta clapeta del molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5067, motivo: "Revisión de contracuchilla del molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5068, motivo: "Regulación de contracuchilla del molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5069, motivo: "Cambio de contracuchilla del molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5070, motivo: "Reemplazo de rotor de molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5071, motivo: "Reemplazo de rodamientos del rotor del molino" },
+
+{ sector: "1 - Tamburo / Gel", id: 5072, motivo: "Regulación/afilado de cuchilla 1 de corte de manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5073, motivo: "Regulación/afilado de cuchilla 2 de corte de manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5074, motivo: "Cambio de cuchilla 1 de corte de manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5075, motivo: "Cambio de cuchilla 2 de corte de manta" },
+
+{ sector: "1 - Tamburo / Gel", id: 5076, motivo: "Cambio de telera N°1 - robador" },
+
+{ sector: "1 - Tamburo / Gel", id: 5077, motivo: "Cambio de banda N°2 - anterior al grabador" },
+
+{ sector: "1 - Tamburo / Gel", id: 5078, motivo: "Cambio de banda N°2 - posterior inferior al grabador" },
+
+{ sector: "1 - Tamburo / Gel", id: 5079, motivo: "Cambio de banda N°2 - posterior inferior al corte de pad" },
+
+{ sector: "1 - Tamburo / Gel", id: 5080, motivo: "Cambio de banda N°3 - posterior superior al corte de pad" },
+
+{ sector: "1 - Tamburo / Gel", id: 5081, motivo: "Cambio de banda N°4 - telera de transferencia" },
+
+{ sector: "1 - Tamburo / Gel", id: 5082, motivo: "Cambio de eje de mesa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5083, motivo: "Cambio de rodamiento" },
+
+{ sector: "1 - Tamburo / Gel", id: 5084, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "1 - Tamburo / Gel", id: 5085, motivo: "Cambio de correa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5086, motivo: "Ajuste de correa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5088, motivo: "Se traba manta en rodillo grabador, ajuste de correa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5089, motivo: "Se traba manta en rodillo grabador, cambio de correa" },
+
+{ sector: "1 - Tamburo / Gel", id: 5090, motivo: "Falla equipo de gel" },
+
+{ sector: "1 - Tamburo / Gel", id: 5091, motivo: "Se tapa filtro de equipo de gel - Falla U29" },
+
+{ sector: "1 - Tamburo / Gel", id: 5092, motivo: "Cambio de filtro de equipo de gel" },
+
+{ sector: "1 - Tamburo / Gel", id: 5093, motivo: "Limpieza de conducto de gel" },
+
+{ sector: "1 - Tamburo / Gel", id: 5094, motivo: "Se queda sin gel la tolva" },
+
+{ sector: "1 - Tamburo / Gel", id: 5095, motivo: "Se sale correa del equipo de gel" },
+
+{ sector: "1 - Tamburo / Gel", id: 5096, motivo: "No funciona dosificación de gel" },
+
+{ sector: "2 - polietileno", id: 5100, motivo: "Se corta Polietileno" },
+
+{ sector: "2 - polietileno", id: 5101, motivo: "Se corta Polietileno en rodillo enfiador" },
+
+{ sector: "2 - polietileno", id: 5102, motivo: "Se dobla polietileno" },
+
+{ sector: "2 - polietileno", id: 5103, motivo: "Se pega polietileno" },
+
+{ sector: "2 - polietileno", id: 5104, motivo: "Falla arrimador de poli" },
+
+{ sector: "2 - polietileno", id: 5105, motivo: "Poli fallado" },
+
+{ sector: "2 - polietileno", id: 5106, motivo: "Cambio de bobina de poli" },
+
+{ sector: "2 - polietileno", id: 5110, motivo: "Cambio de banda N°5 - pegado de pañal" },
+
+{ sector: "2 - polietileno", id: 5111, motivo: "Cambio de banda N°6 - anterior a 1er tracción" },
+
+{ sector: "2 - polietileno", id: 5112, motivo: "Cambio de banda N°6 - posterior a 1er tracción" },
+
+{ sector: "2 - polietileno", id: 5113, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "2 - polietileno", id: 5114, motivo: "Cambio de eje de mesa" },
+
+{ sector: "2 - polietileno", id: 5115, motivo: "Cambio de rodamiento" },
+
+{ sector: "2 - polietileno", id: 5116, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "2 - polietileno", id: 5117, motivo: "Cambio de correa" },
+
+{ sector: "2 - polietileno", id: 5118, motivo: "Ajuste de correa" },
+
+{ sector: "2 - polietileno", id: 5120, motivo: "Pinchadura en debobinador de poli derecho" },
+
+{ sector: "2 - polietileno", id: 5121, motivo: "Pinchadura en debobinador de poli izquierdo" },
+
+{ sector: "2 - polietileno", id: 5122, motivo: "Cambio de correa de debobinador de poli" },
+
+{ sector: "2 - polietileno", id: 5123, motivo: "Cambio de manguera de aire de empalmador de poli" },
+
+{ sector: "2 - polietileno", id: 5124, motivo: "Extracción / colocación de debobinador de poli" },
+
+{ sector: "2 - polietileno", id: 5130, motivo: "Problema en aplicador de polietileno" },
+
+{ sector: "2 - polietileno", id: 5131, motivo: "Purga de aplicador de polietileno" },
+
+{ sector: "2 - polietileno", id: 5132, motivo: "Limpieza de aplicador de polietileno" },
+
+{ sector: "2 - polietileno", id: 5133, motivo: "Limpieza de pistola de aplicador de polietileno" },
+
+{ sector: "2 - polietileno", id: 5134, motivo: "No levanta temperatura el colero del poli" },
+
+{ sector: "2 - polietileno", id: 5135, motivo: "Falla colero de poli" },
+
+{ sector: "2 - polietileno", id: 5137, motivo: "Pérdida de adhesivo en bomba de colero de polietileno" },
+
+{ sector: "2 - polietileno", id: 5138, motivo: "Pérdida de adhesivo en mangera de aplicador de polietileno" },
+
+{ sector: "2 - polietileno", id: 5139, motivo: "Pérdida en aplicador de adhesivo de polietileno" },
+
+{ sector: "2 - polietileno", id: 5140, motivo: "Limpieza de filtros del colero" },
+
+{ sector: "2 - polietileno", id: 5141, motivo: "Cambio de filtros de colero de poli" },
+
+{ sector: "2 - polietileno", id: 5142, motivo: "Limpieza de frente del aplicador de poli" },
+
+{ sector: "3 - TNT", id: 5150, motivo: "Se corta TNT blanca" },
+
+{ sector: "3 - TNT", id: 5151, motivo: "Se corta empalme de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5152, motivo: "Falla empalmador de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5155, motivo: "Cambio de rodillo pisador de TNT blanca L/O" },
+
+{ sector: "3 - TNT", id: 5156, motivo: "Cambio de rodillo pisador de TNT blanca L/T" },
+
+{ sector: "3 - TNT", id: 5160, motivo: "Falla de colero de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5161, motivo: "Falla bomba de colero" },
+
+{ sector: "3 - TNT", id: 5162, motivo: "Purga de aplicador de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5163, motivo: "Se corta aplicación de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5164, motivo: "Cambio de filtros de colero de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5165, motivo: "Pérdida de adhesivo en bomba de colero de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5166, motivo: "Pérdida de adhesivo en mangera de aplicador de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5167, motivo: "Pérdida en aplicador de adhesivo de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5168, motivo: "Limpieza de pistolas de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5169, motivo: "Limpieza de platina de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5170, motivo: "Limpieza de rodillos pasantes de TNT blanca" },
+
+{ sector: "3 - TNT", id: 5175, motivo: "Se corta TNT verde" },
+
+{ sector: "3 - TNT", id: 5178, motivo: "Ajuste de correa de TNT verde" },
+
+{ sector: "3 - TNT", id: 5179, motivo: "Cambio de correa de TNT verde" },
+
+{ sector: "3 - TNT", id: 5180, motivo: "Problema con aplicador de TNT verde" },
+
+{ sector: "3 - TNT", id: 5181, motivo: "Limpieza de rosetas de módulo de TNT verde" },
+
+{ sector: "3 - TNT", id: 5182, motivo: "Limpieza de pistolas de TNT verde" },
+
+{ sector: "3 - TNT", id: 5183, motivo: "Cambio de pistolas de TNT verde" },
+
+{ sector: "3 - TNT", id: 5190, motivo: "Cambio de rodamiento" },
+
+{ sector: "3 - TNT", id: 5191, motivo: "Cambio de eje" },
+
+{ sector: "3 - TNT", id: 5192, motivo: "Cambio de correa" },
+
+{ sector: "4 - Etiquetas", id: 5200, motivo: "Se corta etiqueta" },
+
+{ sector: "4 - Etiquetas", id: 5201, motivo: "Se traba pañal" },
+
+{ sector: "4 - Etiquetas", id: 5202, motivo: "Etiqueta pegada en pisador" },
+
+{ sector: "4 - Etiquetas", id: 5203, motivo: "Cambio lubricador de etiqueta" },
+
+{ sector: "4 - Etiquetas", id: 5205, motivo: "Problema con etiquetero L/O" },
+
+{ sector: "4 - Etiquetas", id: 5206, motivo: "Problema con etiquetero L/T" },
+
+{ sector: "4 - Etiquetas", id: 5210, motivo: "Cambio de cuchilla de etiquetero L/O" },
+
+{ sector: "4 - Etiquetas", id: 5211, motivo: "Cambio de cuchilla de etiquetero L/T" },
+
+{ sector: "4 - Etiquetas", id: 5212, motivo: "Se da vuelta cuchilla de etiquetero L/O" },
+
+{ sector: "4 - Etiquetas", id: 5213, motivo: "Se da vuelta cuchilla de etiquetero L/T" },
+
+{ sector: "4 - Etiquetas", id: 5214, motivo: "Cambio de tela de esmeril de etiquetero L/O" },
+
+{ sector: "4 - Etiquetas", id: 5215, motivo: "Cambio de tela de esmeril de etiquetero L/T" },
+
+{ sector: "4 - Etiquetas", id: 5216, motivo: "Problema con pisador de etiqueta L/O" },
+
+{ sector: "4 - Etiquetas", id: 5217, motivo: "Problema con pisador de etiqueta L/T" },
+
+{ sector: "4 - Etiquetas", id: 5218, motivo: "Cambio de contracuchilla de etiqueto L/O" },
+
+{ sector: "4 - Etiquetas", id: 5219, motivo: "Cambio de contracuchilla de etiqueto L/T" },
+
+{ sector: "4 - Etiquetas", id: 5220, motivo: "Se sale correa de etiquero" },
+
+{ sector: "4 - Etiquetas", id: 5221, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "4 - Etiquetas", id: 5222, motivo: "Se sale polea de etiquetero" },
+
+{ sector: "4 - Etiquetas", id: 5223, motivo: "Cambio de eje estriado del etiquetero" },
+
+{ sector: "4 - Etiquetas", id: 5230, motivo: "Cambio de eje de mesa" },
+
+{ sector: "4 - Etiquetas", id: 5231, motivo: "Cambio de rodamiento" },
+
+{ sector: "4 - Etiquetas", id: 5232, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "4 - Etiquetas", id: 5233, motivo: "Cambio de correa" },
+
+{ sector: "4 - Etiquetas", id: 5234, motivo: "Ajuste de correa" },
+
+{ sector: "4 - Etiquetas", id: 5235, motivo: "Cambio / ajuste de polea" },
+
+{ sector: "4 - Etiquetas", id: 5240, motivo: "Problema de aspiración" },
+
+{ sector: "4 - Etiquetas", id: 5241, motivo: "Lumbrera floja de etiquero L/O" },
+
+{ sector: "4 - Etiquetas", id: 5242, motivo: "Lumbrera floja de etiquero L/T" },
+
+{ sector: "4 - Etiquetas", id: 5243, motivo: "Falla sensor de etiquetas L/O" },
+
+{ sector: "4 - Etiquetas", id: 5244, motivo: "Falla sensor de etiquetas L/T" },
+
+{ sector: "4 - Etiquetas", id: 5245, motivo: "Falla descartador" },
+
+{ sector: "4 - Etiquetas", id: 5246, motivo: "Cambio de fieltro de lumbrera" },
+
+{ sector: "5 - plegado / corte", id: 5250, motivo: "Pañal pinchado" },
+
+{ sector: "5 - plegado / corte", id: 5251, motivo: "Regulación de plegado" },
+
+{ sector: "5 - plegado / corte", id: 5252, motivo: "Limpieza de chapas del plegado" },
+
+{ sector: "5 - plegado / corte", id: 5255, motivo: "Se traba linea en rodillo traccionador" },
+
+{ sector: "5 - plegado / corte", id: 5256, motivo: "Cambio de correa de rodillo traccionador" },
+
+{ sector: "5 - plegado / corte", id: 5257, motivo: "Cambio de rodillo traccionador" },
+
+{ sector: "5 - plegado / corte", id: 5258, motivo: "Cambio de banda N°8 - bandas laterales del plegado" },
+
+{ sector: "5 - plegado / corte", id: 5259, motivo: "Cambio de banda N°9 - banda central mea del plegado" },
+
+{ sector: "5 - plegado / corte", id: 5260, motivo: "Cambio de banda N°10 - posterior superior a última tracción" },
+
+{ sector: "5 - plegado / corte", id: 5261, motivo: "Cambio de banda N°11 - posterior inferior a última tracción" },
+
+{ sector: "5 - plegado / corte", id: 5262, motivo: "Cambio de banda N°12 - posterior superior al corte final" },
+
+{ sector: "5 - plegado / corte", id: 5263, motivo: "Cambio de banda N°13 - porterior inferior al corte final" },
+
+{ sector: "5 - plegado / corte", id: 5270, motivo: "Cambio de eje de mesa" },
+
+{ sector: "5 - plegado / corte", id: 5271, motivo: "Cambio de rodamiento" },
+
+{ sector: "5 - plegado / corte", id: 5272, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "5 - plegado / corte", id: 5273, motivo: "Cambio de correa" },
+
+{ sector: "5 - plegado / corte", id: 5274, motivo: "Ajuste de correa" },
+
+{ sector: "5 - plegado / corte", id: 5275, motivo: "Cambio / ajuste de polea" },
+
+{ sector: "5 - plegado / corte", id: 5278, motivo: "Variación de corte final" },
+
+{ sector: "5 - plegado / corte", id: 5279, motivo: "Regulación / afilado de cuchilla de corte final" },
+
+{ sector: "5 - plegado / corte", id: 5280, motivo: "Cambio de cuchilla de corte final" },
+
+{ sector: "5 - plegado / corte", id: 5281, motivo: "Ajuste de correa de corte final" },
+
+{ sector: "5 - plegado / corte", id: 5282, motivo: "Cambio de eje de mesa" },
+
+{ sector: "5 - plegado / corte", id: 5283, motivo: "Cambio de rodamiento" },
+
+{ sector: "5 - plegado / corte", id: 5284, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "5 - plegado / corte", id: 5285, motivo: "Cambio de correa" },
+
+{ sector: "5 - plegado / corte", id: 5286, motivo: "Ajuste de correa" },
+
+{ sector: "5 - plegado / corte", id: 5287, motivo: "Cambio / ajuste de polea" },
+
+{ sector: "6 - Trifolding", id: 5300, motivo: "Se traba pañal" },
+
+{ sector: "6 - Trifolding", id: 5301, motivo: "Puesta a punto de 1er modulo de espadines" },
+
+{ sector: "6 - Trifolding", id: 5302, motivo: "Puesta a punto de 2do modulo de espadines" },
+
+{ sector: "6 - Trifolding", id: 5310, motivo: "Cambio de banda N°14 - telera superior de trifolding" },
+
+{ sector: "6 - Trifolding", id: 5311, motivo: "Cambio de banda N°15 - superior larga de trifolding" },
+
+{ sector: "6 - Trifolding", id: 5312, motivo: "Cambio de banda N°16 - inferior larga de trifolding" },
+
+{ sector: "6 - Trifolding", id: 5313, motivo: "Cambio de banda N°17 - inferior posterior al 2° espadín" },
+
+{ sector: "6 - Trifolding", id: 5314, motivo: "Cambio de banda N°18 - superior posterior al 2° espadín" },
+
+{ sector: "6 - Trifolding", id: 5315, motivo: "Cambio de banda N°19 - banda descartador" },
+
+{ sector: "6 - Trifolding", id: 5316, motivo: "Cambio de banda N°20 - superior posterior al descartador" },
+
+{ sector: "6 - Trifolding", id: 5317, motivo: "Cambio de banda N°20 - inferior posterior al descartador" },
+
+{ sector: "6 - Trifolding", id: 5318, motivo: "Cambio de banda N°21 - superior salida de máquina" },
+
+{ sector: "6 - Trifolding", id: 5319, motivo: "Cambio de banda N°22 - inferior salida de máquina" },
+
+{ sector: "6 - Trifolding", id: 5320, motivo: "Cambio de banda N°24 - larga entrada al stacker" },
+
+{ sector: "6 - Trifolding", id: 5330, motivo: "Ajuste de correa de espadines" },
+
+{ sector: "6 - Trifolding", id: 5331, motivo: "Se sale correa del trifolding" },
+
+{ sector: "6 - Trifolding", id: 5332, motivo: "Tensado de correas del trifolding" },
+
+{ sector: "6 - Trifolding", id: 5333, motivo: "Se corta correa de mando trifolding" },
+
+{ sector: "6 - Trifolding", id: 5340, motivo: "Cambio de eje de mesa" },
+
+{ sector: "6 - Trifolding", id: 5341, motivo: "Cambio de rodamiento" },
+
+{ sector: "6 - Trifolding", id: 5342, motivo: "Rotura de caja de transmisión de cardán" },
+
+{ sector: "6 - Trifolding", id: 5343, motivo: "Cambio de correa" },
+
+{ sector: "6 - Trifolding", id: 5344, motivo: "Ajuste de correa" },
+
+{ sector: "6 - Trifolding", id: 5345, motivo: "Cambio / ajuste de polea" },
+
+{ sector: "6 - Trifolding", id: 5346, motivo: "Revisión de transmisión" },
+
+{ sector: "7 - Stacker", id: 5350, motivo: "Se traba pañal en entrada de stacker" },
+
+{ sector: "7 - Stacker", id: 5351, motivo: "Puesta a punto de stacker" },
+
+{ sector: "7 - Stacker", id: 5352, motivo: "Cambio a una boquilla" },
+
+{ sector: "7 - Stacker", id: 5353, motivo: "Limpieza de paletas de stacker" },
+
+{ sector: "7 - Stacker", id: 5354, motivo: "Rotura de paletas del stacker" },
+
+{ sector: "7 - Stacker", id: 5355, motivo: "Problema con stacker" },
+
+{ sector: "7 - Stacker", id: 5356, motivo: "Se apaga stacker" },
+
+{ sector: "7 - Stacker", id: 5357, motivo: "Falla sensor de stacker" },
+
+{ sector: "7 - Stacker", id: 5358, motivo: "Sigue de largo stacker" },
+
+{ sector: "7 - Stacker", id: 5359, motivo: "Stacker cuenta mal" },
+
+{ sector: "7 - Stacker", id: 5360, motivo: "No completa el ciclo el stacker" },
+
+{ sector: "7 - Stacker", id: 5361, motivo: "Falla piston de stacker" },
+
+{ sector: "7 - Stacker", id: 5362, motivo: "Falla servomotor de stacker" },
+
+{ sector: "7 - Stacker", id: 5363, motivo: "Se sale empujador" },
+
+{ sector: "7 - Stacker", id: 5364, motivo: "Problema de compactación en stacker" },
+
+{ sector: "7 - Stacker", id: 5365, motivo: "Se sale cadena de guia de stacker" },
+
+{ sector: "7 - Stacker", id: 5366, motivo: "Cambio de bulón de boquilla de stacker" },
+
+{ sector: "7 - Stacker", id: 5367, motivo: "Rotura de conector de manguera de aire del stacker" },
+
+{ sector: "7 - Stacker", id: 5368, motivo: "Cambio de regulador de aire de cilindro empujador" },
+
+{ sector: "7 - Stacker", id: 5369, motivo: "Cambio de correa del stacker" },
+
+{ sector: "7 - Stacker", id: 5370, motivo: "Corrección de posición de cadena del stacker" },
+
+{ sector: "7 - Stacker", id: 5371, motivo: "Se corta correa del stacker" },
+
+{ sector: "7 - Stacker", id: 5380, motivo: "Cambio de teflon de boquilla de stacker" },
+
+{ sector: "8 - Selladora", id: 5400, motivo: "Se apaga selladora" },
+
+{ sector: "8 - Selladora", id: 5401, motivo: "Problema con selladora" },
+
+{ sector: "8 - Selladora", id: 5402, motivo: "Puesta a punto de selladora" },
+
+{ sector: "8 - Selladora", id: 5403, motivo: "Cambio de teflon de selladora" },
+
+{ sector: "8 - Selladora", id: 5404, motivo: "Cambio de rodamiento" },
+
+{ sector: "8 - Selladora", id: 5405, motivo: "Cambio de rodamiento 690" },
+
+{ sector: "8 - Selladora", id: 5406, motivo: "Se quema resistencia de selladora" },
+
+{ sector: "8 - Selladora", id: 5407, motivo: "Cambio de mordaza de selladora" },
+
+{ sector: "8 - Selladora", id: 5408, motivo: "Falla sensor de selladora" },
+
+{ sector: "8 - Selladora", id: 5409, motivo: "Cambio de cuchilla de selladora" },
+
+{ sector: "8 - Selladora", id: 5415, motivo: "Falla inkjet" },
+
+{ sector: "8 - Selladora", id: 5416, motivo: "Problema de impresión" },
+
+{ sector: "8 - Selladora", id: 5417, motivo: "Cambio de cartucho de inkjet" },
+
+{ sector: "8 - Selladora", id: 5418, motivo: "No cambia de fecha la inkjet" },
+
     ];
 
     // Cargar Sectores Únicos en el <select>
